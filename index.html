@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Umudlu Nihat — Portfolio</title>
+  <meta name="description" content="Umudlu Nihat — ADNSU AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili müəllimi, GOC könüllüsü və şahmat üzrə 1-ci dərəcə." />
+
+  <!-- Paylaşım kartı (WhatsApp, Telegram, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nihatportfolio.pages.dev/" />
+  <meta property="og:title" content="Umudlu Nihat — AI & Data Science | Müəllim" />
+  <meta property="og:description" content="ADNSU (603.25) AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili repetitoru, GOC könüllüsü, şahmat üzrə 1-ci dərəcə." />
+  <meta property="og:image" content="https://nihatportfolio.pages.dev/profile.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Umudlu Nihat — AI & Data Science | Müəllim" />
+  <meta name="twitter:description" content="ADNSU AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili repetitoru." />
+  <meta name="twitter:image" content="https://nihatportfolio.pages.dev/profile.jpg" />
+
   <style>
     :root {
       --bg: #09090b;
@@ -128,6 +142,7 @@
       height: 128px;
       border-radius: 50%;
       object-fit: cover;
+      object-position: center 15%;
       border: 3px solid var(--red);
       box-shadow: 0 0 28px rgba(239, 68, 68, 0.32);
       background: var(--surface-2);
@@ -193,6 +208,18 @@
     }
 
     .btn.primary:hover { background: var(--red-dark); }
+
+    .btn.whatsapp {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .btn.whatsapp:hover {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
 
     .btn.copy-btn {
       padding: 11px 14px;
@@ -335,11 +362,14 @@
       border-radius: 14px;
       padding: 18px;
       backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
     }
 
     .info-box .tag,
     .level-pill {
       display: inline-block;
+      width: fit-content;
       font-size: 0.78rem;
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.14);
@@ -360,6 +390,7 @@
     .lang-card p {
       color: var(--muted);
       font-size: 0.93rem;
+      flex: 1;
     }
 
     .lang-footer {
@@ -418,7 +449,42 @@
 
     .contact-card p {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 680px;
+    }
+
+    .contact-topics-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fca5a5;
+      margin-bottom: 8px;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .topic-chip:hover {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
+      transform: translateY(-2px);
     }
 
     .contact-form {
@@ -573,27 +639,31 @@
         </div>
         <div class="hero-info">
           <div class="badge"
-               data-az="ADNSU · Qrup 603.25 · AI & Data Science"
-               data-en="ADNSU · Group 603.25 · AI & Data Science"
-               data-ru="АГУНП · Группа 603.25 · AI & Data Science">ADNSU · Qrup 603.25 · AI &amp; Data Science</div>
+               data-az="ADNSU · Qrup 603.25 · AI & Data Science · Müəllim"
+               data-en="ADNSU · Group 603.25 · AI & Data Science · Tutor"
+               data-ru="АГУНП · Группа 603.25 · AI & Data Science · Репетитор">ADNSU · Qrup 603.25 · AI &amp; Data Science · Müəllim</div>
           <h1>Umudlu Nihat</h1>
           <p class="lead"
-             data-az="Python, maşın öyrənməsi, dərin neyron şəbəkələr və interaktiv simulyasiyalar üzərində işləyirəm. Riyazi baza, strateji düşüncə və komanda təcrübəsini real layihələrlə birləşdirirəm."
-             data-en="I work on Python, machine learning, deep neural networks, and interactive simulations. I combine mathematical foundations, strategic thinking, and teamwork with real projects."
-             data-ru="Работаю с Python, машинным обучением, глубокими нейросетями и интерактивными симуляциями. Сочетаю математическую базу, стратегию и командный опыт в реальных проектах.">
-            Python, maşın öyrənməsi, dərin neyron şəbəkələr və interaktiv simulyasiyalar
-            üzərində işləyirəm. Riyazi baza, strateji düşüncə və komanda təcrübəsini
-            real layihələrlə birləşdirirəm.
+             data-az="Python, maşın öyrənməsi və dərin neyron şəbəkələr üzərində işləyirəm. Eyni zamanda Riyaziyyat və Azərbaycan dili üzrə repetitor kimi şagirdlərə hazırlıq keçirəm."
+             data-en="I work on Python, machine learning, and deep neural networks. I also teach Mathematics and Azerbaijani language as a private tutor."
+             data-ru="Работаю с Python, машинным обучением и глубокими нейросетями. Также преподаю математику и азербайджанский язык как репетитор.">
+            Python, maşın öyrənməsi və dərin neyron şəbəkələr üzərində işləyirəm.
+            Eyni zamanda Riyaziyyat və Azərbaycan dili üzrə repetitor kimi şagirdlərə
+            hazırlıq keçirəm.
           </p>
           <div class="btns">
             <a class="btn primary" href="#projects" data-az="Layihələrə bax" data-en="View Projects" data-ru="Смотреть проекты">Layihələrə bax</a>
+            <a class="btn whatsapp" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20sizinl%C9%99%20%C9%99laq%C9%99%20saxlamaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener" data-az="WhatsApp-a yaz" data-en="Message on WhatsApp" data-ru="Написать в WhatsApp">WhatsApp-a yaz</a>
             <a class="btn" href="./cv.pdf" download data-az="CV-ni yüklə (PDF)" data-en="Download CV (PDF)" data-ru="Скачать CV (PDF)">CV-ni yüklə (PDF)</a>
-            <a class="btn" href="#contact" data-az="Əlaqə saxla" data-en="Contact Me" data-ru="Связаться">Əlaqə saxla</a>
           </div>
         </div>
       </div>
 
       <div class="stats">
+        <div class="stat">
+          <strong data-az="Müəllim / Repetitor" data-en="Private Tutor" data-ru="Репетитор">Müəllim / Repetitor</strong>
+          <span data-az="Riyaziyyat və Azərbaycan dili hazırlığı" data-en="Mathematics & Azerbaijani language tutoring" data-ru="Подготовка по математике и азерб. языку">Riyaziyyat və Azərbaycan dili hazırlığı</span>
+        </div>
         <div class="stat">
           <strong data-az="1-ci Dərəcə" data-en="1st Category" data-ru="1-й разряд">1-ci Dərəcə</strong>
           <span data-az="Şahmat üzrə nailiyyət və turnir təcrübəsi" data-en="Chess achievement and tournament experience" data-ru="Достижения и турнирный опыт по шахматам">Şahmat üzrə nailiyyət və turnir təcrübəsi</span>
@@ -601,10 +671,6 @@
         <div class="stat">
           <strong data-az="Könüllü" data-en="Volunteer" data-ru="Волонтёр">Könüllü</strong>
           <span>Global Olimpiada Center (GOC)</span>
-        </div>
-        <div class="stat">
-          <strong>ADNSU · 603.25</strong>
-          <span data-az="Təhsildə ardıcıl inkişaf və aktivlik" data-en="Consistent academic growth and campus activity" data-ru="Рост в учёбе и вузовская активность">Təhsildə ardıcıl inkişaf və aktivlik</span>
         </div>
         <div class="stat">
           <strong data-az="5+ Layihə" data-en="5+ Projects" data-ru="5+ проектов">5+ Layihə</strong>
@@ -616,6 +682,20 @@
     <section id="journey" class="reveal">
       <h2 data-az="Yol, Təcrübə və Uğurlar" data-en="Journey, Experience & Achievements" data-ru="Путь, опыт и достижения">Yol, Təcrübə və Uğurlar</h2>
       <div class="timeline">
+        <article class="info-box">
+          <span class="tag" data-az="Tədris & Repetitorluq" data-en="Teaching & Tutoring" data-ru="Преподавание">Tədris &amp; Repetitorluq</span>
+          <h3 data-az="Riyaziyyat və Azərbaycan dili müəllimi" data-en="Mathematics & Azerbaijani Tutor" data-ru="Репетитор по математике и азерб. языку">Riyaziyyat və Azərbaycan dili müəllimi</h3>
+          <p data-az="Məktəblilər və abituriyentlər üçün Riyaziyyat və Azərbaycan dili fənləri üzrə sistemli, aydın izahlı fərdi və qrup hazırlıqları keçirəm."
+             data-en="Providing structured, clear individual and group lessons in Mathematics and Azerbaijani language for school students and exam candidates."
+             data-ru="Провожу системные индивидуальные и групповые занятия по математике и азербайджанскому языку для школьников и абитуриентов.">
+            Məktəblilər və abituriyentlər üçün Riyaziyyat və Azərbaycan dili fənləri üzrə
+            sistemli, aydın izahlı fərdi və qrup hazırlıqları keçirəm.
+          </p>
+          <div class="lang-footer">
+            <a class="lang-link" href="https://wa.me/994508560205?text=Salam%20Nihat%20m%C3%BC%C9%99llim%2C%20Riyaziyyat%20v%C9%99%20Az%C9%99rbaycan%20dili%20haz%C4%B1rl%C4%B1%C4%9F%C4%B1%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener" data-az="Dərs üçün WhatsApp-a yaz →" data-en="Book via WhatsApp →" data-ru="Записаться в WhatsApp →">Dərs üçün WhatsApp-a yaz →</a>
+          </div>
+        </article>
+
         <article class="info-box">
           <span class="tag" data-az="Könüllülük" data-en="Volunteering" data-ru="Волонтёрство">Könüllülük</span>
           <h3>Global Olimpiada Center (GOC)</h3>
@@ -703,7 +783,7 @@
         <article class="lang-card">
           <span class="level-pill">C2</span>
           <h3 data-az="Azərbaycan dili" data-en="Azerbaijani" data-ru="Азербайджанский">Azərbaycan dili</h3>
-          <p data-az="Ana dili səviyyəsi — akademik yazı, təqdimat və sərbəst ünsiyyət." data-en="Native-equivalent proficiency — academic writing, presentations, and fluent communication." data-ru="Уровень носителя — академическое письмо, презентации и свободное общение.">Ana dili səviyyəsi — akademik yazı, təqdimat və sərbəst ünsiyyət.</p>
+          <p data-az="Ana dili səviyyəsi — tədris, akademik yazı, təqdimat və sərbəst ünsiyyət." data-en="Native-equivalent proficiency — teaching, academic writing, presentations, and fluent communication." data-ru="Уровень носителя — преподавание, академическое письмо и свободное общение.">Ana dili səviyyəsi — tədris, akademik yazı, təqdimat və sərbəst ünsiyyət.</p>
         </article>
 
         <article class="lang-card">
@@ -747,8 +827,8 @@
           <span>Python, NumPy, Pandas, Scikit-Learn, TensorFlow</span>
         </div>
         <div class="skill-group">
-          <strong data-az="Riyaziyyat" data-en="Mathematics" data-ru="Математика">Riyaziyyat</strong>
-          <span data-az="Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar" data-en="Complex Analysis, Differential Equations, Numerical Methods" data-ru="Комплексный анализ, дифференциальные уравнения, численные методы">Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar</span>
+          <strong data-az="Riyaziyyat & Tədris" data-en="Mathematics & Teaching" data-ru="Математика и преподавание">Riyaziyyat &amp; Tədris</strong>
+          <span data-az="Riyaziyyat və Azərbaycan dili repetitorluğu, Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar" data-en="Math & Azerbaijani tutoring, Complex Analysis, Differential Equations, Numerical Methods" data-ru="Репетиторство по математике и азерб. языку, комплексный анализ, дифф. уравнения">Riyaziyyat və Azərbaycan dili repetitorluğu, Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar</span>
         </div>
         <div class="skill-group">
           <strong data-az="Mühit & Kreativ" data-en="Tools & Creative" data-ru="Среда и креатив">Mühit &amp; Kreativ</strong>
@@ -760,11 +840,25 @@
     <section id="contact" class="reveal">
       <h2 data-az="Əlaqə və Mesaj Formu" data-en="Contact & Message Form" data-ru="Контакты и форма">Əlaqə və Mesaj Formu</h2>
       <div class="contact-card">
-        <p data-az="AI, Data Science, Python layihələri və ya komanda təşəbbüsləri üçün aşağıdakı formu doldura və ya sosial linklərdən yaza bilərsən."
-           data-en="Use the form below or reach out via social links for AI, Data Science, Python projects, or collaborations."
-           data-ru="Заполните форму ниже или напишите в соцсетях по вопросам AI, Data Science, Python и сотрудничества.">
-          AI, Data Science, Python layihələri və ya komanda təşəbbüsləri üçün
-          aşağıdakı formu doldura və ya sosial linklərdən yaza bilərsən.
+        <div>
+          <div class="contact-topics-title"
+               data-az="Mənə nə ilə müraciət edə bilərsiniz? (Üstünə basıb birbaşa WhatsApp-a yazın)"
+               data-en="What can you reach out for? (Click to message directly on WhatsApp)"
+               data-ru="По каким вопросам можно обратиться? (Нажмите, чтобы написать в WhatsApp)">
+            Mənə nə ilə müraciət edə bilərsiniz? (Üstünə basıb birbaşa WhatsApp-a yazın)
+          </div>
+          <div class="topic-chips">
+            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20t%C9%99cr%C3%BCb%C9%99%20%28internship%29%20v%C9%99%20ya%20junior%20pozisiya%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="💼 Təcrübə / Internship" data-en="💼 Internship / Junior" data-ru="💼 Стажировка / Junior">💼 Təcrübə / Internship</a>
+            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20AI%20v%C9%99%20Data%20Science%20layih%C9%99si%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="🤖 AI & Data Science layihəsi" data-en="🤖 AI & Data Science Project" data-ru="🤖 Проект AI & Data Science">🤖 AI &amp; Data Science layihəsi</a>
+            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20hackathon%20komandas%C4%B1%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="🚀 Hackathon komandası" data-en="🚀 Hackathon Team" data-ru="🚀 Команда на хакатон">🚀 Hackathon komandası</a>
+            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%20m%C3%BC%C9%99llim%2C%20Riyaziyyat%20v%C9%99%20Az%C9%99rbaycan%20dili%20haz%C4%B1rl%C4%B1%C4%9F%C4%B1%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="📚 Riyaziyyat & Az. dili hazırlığı" data-en="📚 Math & Azerbaijani Tutoring" data-ru="📚 Репетиторство (Мат. / Азерб.)">📚 Riyaziyyat &amp; Az. dili hazırlığı</a>
+          </div>
+        </div>
+
+        <p data-az="Aşağıdakı formu doldura və ya birbaşa WhatsApp / sosial linklərdən yaza bilərsiniz."
+           data-en="Fill out the form below or reach out directly via WhatsApp and social links."
+           data-ru="Заполните форму ниже или напишите напрямую в WhatsApp и соцсетях.">
+          Aşağıdakı formu doldura və ya birbaşa WhatsApp / sosial linklərdən yaza bilərsiniz.
         </p>
 
         <form class="contact-form" action="https://formspree.io/f/maejlroz" method="POST">
@@ -798,6 +892,11 @@
         </form>
 
         <div class="social-links">
+          <div class="social-group">
+            <a class="btn whatsapp" href="https://wa.me/994508560205" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="btn copy-btn" type="button" data-copy="+994508560205" aria-label="Copy phone number">📋</button>
+          </div>
+
           <div class="social-group">
             <a class="btn" href="mailto:nihatumudlu1@gmail.com" data-az="Birbaşa e-poçt" data-en="Direct Email" data-ru="Прямой e-mail">Birbaşa e-poçt</a>
             <button class="btn copy-btn" type="button" data-copy="nihatumudlu1@gmail.com" data-az="Kopyala" data-en="Copy" data-ru="Копировать">Kopyala</button>
@@ -843,7 +942,6 @@
   </footer>
 
   <script>
-    // 1. AZ / EN / RU Dil Dəyişdirici + Avtomatik Dil Seçimi
     const langBtns = document.querySelectorAll(".lang-btn");
     const supportedLangs = ["az", "en", "ru"];
     const toastMessages = {
@@ -888,7 +986,6 @@
 
     setLanguage(detectInitialLanguage());
 
-    // 2. Kopyalama Düymələri + Toast Bildirişi
     const toast = document.getElementById("copyToast");
     let toastTimer;
 
@@ -925,7 +1022,6 @@
       });
     });
 
-    // 3. Layihə Filtri
     const filterBtns = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll(".card");
 
@@ -942,7 +1038,6 @@
       });
     });
 
-    // 4. Scroll Animasiyası
     const reveals = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -954,7 +1049,6 @@
     );
     reveals.forEach((el) => observer.observe(el));
 
-    // 5. Yuxarı Qayıt
     const backToTop = document.getElementById("backToTop");
     window.addEventListener("scroll", () => {
       backToTop.classList.toggle("show", window.scrollY > 320);
