@@ -41,9 +41,9 @@
       position: sticky;
       top: 0;
       backdrop-filter: blur(12px);
-      background: rgba(9, 9, 11, 0.82);
+      background: rgba(9, 9, 11, 0.84);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      z-index: 10;
+      z-index: 20;
     }
 
     .nav {
@@ -66,8 +66,9 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
-      font-size: 0.94rem;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.92rem;
       flex-wrap: wrap;
     }
 
@@ -78,8 +79,63 @@
 
     .nav-links a:hover { color: var(--text); }
 
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--border);
+      color: #fca5a5;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .lang-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
     .hero {
-      padding: 72px 0 36px;
+      padding: 64px 0 36px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-wrap {
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--red);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.32);
+      background: var(--surface-2);
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 260px;
     }
 
     .badge {
@@ -90,20 +146,20 @@
       border: 1px solid var(--border);
       color: #fca5a5;
       font-size: 0.85rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
       line-height: 1.12;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .lead {
       max-width: 680px;
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
+      font-size: 1.04rem;
+      margin-bottom: 22px;
     }
 
     .btns {
@@ -120,6 +176,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       background: var(--surface);
+      cursor: pointer;
+      font-size: 0.94rem;
       transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
 
@@ -171,6 +229,36 @@
       padding-left: 12px;
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--red);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -194,6 +282,8 @@
       border-color: var(--red);
     }
 
+    .card.hidden { display: none; }
+
     .card h3 { font-size: 1.08rem; }
     .card p { color: var(--muted); font-size: 0.94rem; flex: 1; }
 
@@ -211,13 +301,28 @@
 
     .card a:hover { text-decoration: underline; }
 
-    .timeline {
+    .github-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .github-stats img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .timeline,
+    .languages-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
-    .info-box {
+    .info-box,
+    .lang-card {
       background: var(--surface-2);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
@@ -225,7 +330,8 @@
       backdrop-filter: blur(8px);
     }
 
-    .info-box .tag {
+    .info-box .tag,
+    .level-pill {
       display: inline-block;
       font-size: 0.78rem;
       color: #fca5a5;
@@ -234,17 +340,38 @@
       padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 8px;
+      font-weight: 700;
     }
 
-    .info-box h3 {
+    .info-box h3,
+    .lang-card h3 {
       font-size: 1.05rem;
       margin-bottom: 6px;
     }
 
-    .info-box p {
+    .info-box p,
+    .lang-card p {
       color: var(--muted);
       font-size: 0.93rem;
     }
+
+    .lang-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-link {
+      color: #f87171;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .lang-link:hover { text-decoration: underline; }
 
     .skills-box {
       display: grid;
@@ -278,7 +405,7 @@
       padding: 26px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       backdrop-filter: blur(8px);
     }
 
@@ -287,11 +414,82 @@
       max-width: 640px;
     }
 
+    .contact-form {
+      display: grid;
+      gap: 12px;
+      max-width: 620px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 9, 11, 0.72);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--red);
+    }
+
+    .contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
     .social-links {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
       margin-top: 4px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(20, 20, 24, 0.92);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 30;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #backToTop:hover {
+      background: var(--red);
+      border-color: var(--red);
     }
 
     footer {
@@ -315,75 +513,99 @@
     <div class="wrap nav">
       <a class="brand" href="#">nihat<span>.</span>ai</a>
       <nav class="nav-links">
-        <a href="#journey">Yol &amp; Uğurlar</a>
-        <a href="#projects">Layihələr</a>
-        <a href="#skills">Bacarıqlar</a>
-        <a href="#contact">Əlaqə</a>
-        <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
+        <a href="#journey" data-az="Yol & Uğurlar" data-en="Journey" data-ru="Опыт">Yol &amp; Uğurlar</a>
+        <a href="#projects" data-az="Layihələr" data-en="Projects" data-ru="Проекты">Layihələr</a>
+        <a href="#languages" data-az="Dillər" data-en="Languages" data-ru="Языки">Dillər</a>
+        <a href="#skills" data-az="Bacarıqlar" data-en="Skills" data-ru="Навыки">Bacarıqlar</a>
+        <a href="#contact" data-az="Əlaqə" data-en="Contact" data-ru="Контакты">Əlaqə</a>
+        <div class="lang-switcher" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="az">AZ</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="ru">RU</button>
+        </div>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <div class="badge">ADNSU · Qrup 603.25 · AI &amp; Data Science</div>
-      <h1>Umudlu Nihat</h1>
-      <p class="lead">
-        Python, maşın öyrənməsi, dərin neyron şəbəkələr və interaktiv simulyasiyalar
-        üzərində işləyirəm. Riyazi baza, strateji düşüncə və komanda təcrübəsini
-        real layihələrlə birləşdirirəm.
-      </p>
-      <div class="btns">
-        <a class="btn primary" href="#projects">Layihələrə bax</a>
-        <a class="btn" href="#journey">Uğurlar və Təcrübə</a>
-        <a class="btn" href="#contact">Əlaqə saxla</a>
+    <section class="hero reveal">
+      <div class="hero-top">
+        <div class="avatar-wrap">
+          <img class="avatar" src="./profile.jpg" alt="Umudlu Nihat" />
+        </div>
+        <div class="hero-info">
+          <div class="badge"
+               data-az="ADNSU · Qrup 603.25 · AI & Data Science"
+               data-en="ADNSU · Group 603.25 · AI & Data Science"
+               data-ru="АГУНП · Группа 603.25 · AI & Data Science">ADNSU · Qrup 603.25 · AI &amp; Data Science</div>
+          <h1>Umudlu Nihat</h1>
+          <p class="lead"
+             data-az="Python, maşın öyrənməsi, dərin neyron şəbəkələr və interaktiv simulyasiyalar üzərində işləyirəm. Riyazi baza, strateji düşüncə və komanda təcrübəsini real layihələrlə birləşdirirəm."
+             data-en="I work on Python, machine learning, deep neural networks, and interactive simulations. I combine mathematical foundations, strategic thinking, and teamwork with real projects."
+             data-ru="Работаю с Python, машинным обучением, глубокими нейросетями и интерактивными симуляциями. Сочетаю математическую базу, стратегию и командный опыт в реальных проектах.">
+            Python, maşın öyrənməsi, dərin neyron şəbəkələr və interaktiv simulyasiyalar
+            üzərində işləyirəm. Riyazi baza, strateji düşüncə və komanda təcrübəsini
+            real layihələrlə birləşdirirəm.
+          </p>
+          <div class="btns">
+            <a class="btn primary" href="#projects" data-az="Layihələrə bax" data-en="View Projects" data-ru="Смотреть проекты">Layihələrə bax</a>
+            <a class="btn" href="./cv.pdf" download data-az="CV-ni yüklə (PDF)" data-en="Download CV (PDF)" data-ru="Скачать CV (PDF)">CV-ni yüklə (PDF)</a>
+            <a class="btn" href="#contact" data-az="Əlaqə saxla" data-en="Contact Me" data-ru="Связаться">Əlaqə saxla</a>
+          </div>
+        </div>
       </div>
 
       <div class="stats">
         <div class="stat">
-          <strong>1-ci Dərəcə</strong>
-          <span>Şahmat üzrə nailiyyət və turnir təcrübəsi</span>
+          <strong data-az="1-ci Dərəcə" data-en="1st Category" data-ru="1-й разряд">1-ci Dərəcə</strong>
+          <span data-az="Şahmat üzrə nailiyyət və turnir təcrübəsi" data-en="Chess achievement and tournament experience" data-ru="Достижения и турнирный опыт по шахматам">Şahmat üzrə nailiyyət və turnir təcrübəsi</span>
         </div>
         <div class="stat">
-          <strong>Könüllü</strong>
+          <strong data-az="Könüllü" data-en="Volunteer" data-ru="Волонтёр">Könüllü</strong>
           <span>Global Olimpiada Center (GOC)</span>
         </div>
         <div class="stat">
           <strong>ADNSU · 603.25</strong>
-          <span>Təhsildə ardıcıl inkişaf və aktivlik</span>
+          <span data-az="Təhsildə ardıcıl inkişaf və aktivlik" data-en="Consistent academic growth and campus activity" data-ru="Рост в учёбе и вузовская активность">Təhsildə ardıcıl inkişaf və aktivlik</span>
         </div>
         <div class="stat">
-          <strong>5+ Layihə</strong>
-          <span>ML, CNN, NLP və interaktiv prototiplər</span>
+          <strong data-az="5+ Layihə" data-en="5+ Projects" data-ru="5+ проектов">5+ Layihə</strong>
+          <span data-az="ML, CNN, NLP və interaktiv prototiplər" data-en="ML, CNN, NLP and interactive prototypes" data-ru="ML, CNN, NLP и интерактивные прототипы">ML, CNN, NLP və interaktiv prototiplər</span>
         </div>
       </div>
     </section>
 
-    <section id="journey">
-      <h2>Yol, Təcrübə və Uğurlar</h2>
+    <section id="journey" class="reveal">
+      <h2 data-az="Yol, Təcrübə və Uğurlar" data-en="Journey, Experience & Achievements" data-ru="Путь, опыт и достижения">Yol, Təcrübə və Uğurlar</h2>
       <div class="timeline">
         <article class="info-box">
-          <span class="tag">Könüllülük</span>
+          <span class="tag" data-az="Könüllülük" data-en="Volunteering" data-ru="Волонтёрство">Könüllülük</span>
           <h3>Global Olimpiada Center (GOC)</h3>
-          <p>
+          <p data-az="Olimpiada və təşkilati proseslərdə könüllü kimi iştirak edərək koordinasiya, vaxt idarəçiliyi və komanda ilə iş təcrübəsi qazanmışam."
+             data-en="Volunteered in olympiad and organizational processes, gaining coordination, time management, and teamwork experience."
+             data-ru="Участвовал как волонтёр в олимпиадных и организационных процессах, развив координацию и командную работу.">
             Olimpiada və təşkilati proseslərdə könüllü kimi iştirak edərək koordinasiya,
             vaxt idarəçiliyi və komanda ilə iş təcrübəsi qazanmışam.
           </p>
         </article>
 
         <article class="info-box">
-          <span class="tag">İdman &amp; Strategiya</span>
-          <h3>Şahmat — 1-ci Dərəcə</h3>
-          <p>
+          <span class="tag" data-az="İdman & Strategiya" data-en="Strategy & Chess" data-ru="Шахматы и стратегия">İdman &amp; Strategiya</span>
+          <h3 data-az="Şahmat — 1-ci Dərəcə" data-en="Chess — 1st Category" data-ru="Шахматы — 1-й разряд">Şahmat — 1-ci Dərəcə</h3>
+          <p data-az="Şahmatda əldə etdiyim 1-ci dərəcə və uğurlu nəticələr mənə soyuqqanlı analiz, planlama və təzyiq altında qərarvermə vərdişi verib."
+             data-en="Achieving 1st category in chess built strong habits in calm analysis, strategic planning, and decision-making under pressure."
+             data-ru="1-й разряд по шахматам развил аналитическое мышление, планирование и принятие решений под давлением.">
             Şahmatda əldə etdiyim 1-ci dərəcə və uğurlu nəticələr mənə soyuqqanlı analiz,
             planlama və təzyiq altında qərarvermə vərdişi verib.
           </p>
         </article>
 
         <article class="info-box">
-          <span class="tag">Universitet &amp; İnkişaf</span>
-          <h3>ADNSU Aktivlikləri və Təhsil</h3>
-          <p>
+          <span class="tag" data-az="Universitet & İnkişaf" data-en="University & Growth" data-ru="Университет и рост">Universitet &amp; İnkişaf</span>
+          <h3 data-az="ADNSU Aktivlikləri və Təhsil" data-en="ADNSU Activities & Academics" data-ru="Активность в АГУНП и учёба">ADNSU Aktivlikləri və Təhsil</h3>
+          <p data-az="Universitetdaxili aktivliklərdə fəal iştirak edir, təhsil həyatımda isə həm nəzəri bazamı, həm də praktiki nəticələrimi ardıcıl şəkildə gücləndirirəm."
+             data-en="Actively participating in university events while steadily strengthening both theoretical knowledge and practical results."
+             data-ru="Активно участвую во внутривузовских мероприятиях и последовательно усиливаю теоретическую и практическую базу.">
             Universitetdaxili aktivliklərdə fəal iştirak edir, təhsil həyatımda isə
             həm nəzəri bazamı, həm də praktiki nəticələrimi ardıcıl şəkildə gücləndirirəm.
           </p>
@@ -391,79 +613,140 @@
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Layihələr</h2>
+    <section id="projects" class="reveal">
+      <h2 data-az="Layihələr" data-en="Projects" data-ru="Проекты">Layihələr</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" type="button" data-filter="all" data-az="Hamısı" data-en="All" data-ru="Все">Hamısı</button>
+        <button class="filter-btn" type="button" data-filter="ai" data-az="AI / ML" data-en="AI / ML" data-ru="AI / ML">AI / ML</button>
+        <button class="filter-btn" type="button" data-filter="game" data-az="Oyun / 3D" data-en="Games / 3D" data-ru="Игры / 3D">Oyun / 3D</button>
+      </div>
+
       <div class="grid">
-        <article class="card">
+        <article class="card" data-category="ai">
           <h3>05-mnist-digit-classification-cnn</h3>
-          <p>Əlyazma rəqəmlərinin CNN arxitekturası ilə tanınması və dəqiqlik analizi.</p>
+          <p data-az="Əlyazma rəqəmlərinin CNN arxitekturası ilə tanınması və dəqiqlik analizi." data-en="Handwritten digit recognition using CNN architecture and accuracy evaluation." data-ru="Распознавание рукописных цифр с помощью CNN и анализ точности.">Əlyazma rəqəmlərinin CNN arxitekturası ilə tanınması və dəqiqlik analizi.</p>
           <div class="stack">Python · TensorFlow</div>
-          <a href="https://github.com/nihatumudlu1-dot/05-mnist-digit-classification-cnn" target="_blank" rel="noopener">Repoya aç →</a>
+          <a href="https://github.com/nihatumudlu1-dot/05-mnist-digit-classification-cnn" target="_blank" rel="noopener" data-az="Repoya aç →" data-en="Open Repo →" data-ru="Открыть репо →">Repoya aç →</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="ai">
           <h3>04-deep-neural-network</h3>
-          <p>Çoxqatlı neyron şəbəkənin qurulması, hiperparametr yoxlamaları və nəticələr.</p>
+          <p data-az="Çoxqatlı neyron şəbəkənin qurulması, hiperparametr yoxlamaları və nəticələr." data-en="Building a multi-layer deep neural network with tuning and evaluation." data-ru="Построение многослойной нейросети, подбор гиперпараметров и результаты.">Çoxqatlı neyron şəbəkənin qurulması, hiperparametr yoxlamaları və nəticələr.</p>
           <div class="stack">Python · Deep Learning</div>
-          <a href="https://github.com/nihatumudlu1-dot/04-deep-neural-network" target="_blank" rel="noopener">Repoya aç →</a>
+          <a href="https://github.com/nihatumudlu1-dot/04-deep-neural-network" target="_blank" rel="noopener" data-az="Repoya aç →" data-en="Open Repo →" data-ru="Открыть репо →">Repoya aç →</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="ai">
           <h3>03-spam-detector-ai</h3>
-          <p>Mətn əlamətləri əsasında spam mesajların avtomatik aşkarlanması.</p>
+          <p data-az="Mətn əlamətləri əsasında spam mesajların avtomatik aşkarlanması." data-en="Automatic spam message classification using text features and NLP." data-ru="Автоматическое определение спама по текстовым признакам и NLP.">Mətn əlamətləri əsasında spam mesajların avtomatik aşkarlanması.</p>
           <div class="stack">Python · ML / NLP</div>
-          <a href="https://github.com/nihatumudlu1-dot/03-spam-detector-ai" target="_blank" rel="noopener">Repoya aç →</a>
+          <a href="https://github.com/nihatumudlu1-dot/03-spam-detector-ai" target="_blank" rel="noopener" data-az="Repoya aç →" data-en="Open Repo →" data-ru="Открыть репо →">Repoya aç →</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="ai">
           <h3>first-ml-project</h3>
-          <p>Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə.</p>
+          <p data-az="Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə." data-en="Foundational ML pipeline covering data cleaning, training, and evaluation." data-ru="Базовый ML-проект: очистка данных, обучение и оценка модели.">Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə.</p>
           <div class="stack">NumPy · Pandas · Scikit-Learn</div>
-          <a href="https://github.com/nihatumudlu1-dot/first-ml-project" target="_blank" rel="noopener">Repoya aç →</a>
+          <a href="https://github.com/nihatumudlu1-dot/first-ml-project" target="_blank" rel="noopener" data-az="Repoya aç →" data-en="Open Repo →" data-ru="Открыть репо →">Repoya aç →</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="game">
           <h3>space_dodge.py &amp; 3D Səhnələr</h3>
-          <p>2D arkada oyunu və 3D labirint / şəhər səhnəsi prototipləri.</p>
+          <p data-az="2D arkada oyunu və 3D labirint / şəhər səhnəsi prototipləri." data-en="2D arcade game and 3D maze / city street scene prototypes." data-ru="2D-аркада и прототипы 3D-лабиринта / городской сцены.">2D arkada oyunu və 3D labirint / şəhər səhnəsi prototipləri.</p>
           <div class="stack">pygame-ce · ursina</div>
-          <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub-da bax →</a>
+          <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener" data-az="GitHub-da bax →" data-en="View on GitHub →" data-ru="Смотреть на GitHub →">GitHub-da bax →</a>
         </article>
       </div>
     </section>
 
-    <section id="skills">
-      <h2>Bacarıqlar və Baza</h2>
+    <section id="languages" class="reveal">
+      <h2 data-az="Dil Bilikləri" data-en="Language Proficiency" data-ru="Знание языков">Dil Bilikləri</h2>
+      <div class="languages-grid">
+        <article class="lang-card">
+          <span class="level-pill">C2</span>
+          <h3 data-az="Azərbaycan dili" data-en="Azerbaijani" data-ru="Азербайджанский">Azərbaycan dili</h3>
+          <p data-az="Ana dili səviyyəsi — akademik yazı, təqdimat və sərbəst ünsiyyət." data-en="Native-equivalent proficiency — academic writing, presentations, and fluent communication." data-ru="Уровень носителя — академическое письмо, презентации и свободное общение.">Ana dili səviyyəsi — akademik yazı, təqdimat və sərbəst ünsiyyət.</p>
+        </article>
+
+        <article class="lang-card">
+          <span class="level-pill">B2</span>
+          <h3 data-az="İngilis dili" data-en="English" data-ru="Английский">İngilis dili</h3>
+          <p data-az="Texniki sənədlər, AI/ML məqalələri, təqdimatlar və işgüzar ünsiyyət." data-en="Technical documentation, AI/ML papers, presentations, and professional communication." data-ru="Техническая документация, статьи по AI/ML, презентации и общение.">Texniki sənədlər, AI/ML məqalələri, təqdimatlar və işgüzar ünsiyyət.</p>
+          <div class="lang-footer">
+            <a class="lang-link" href="https://www.duolingo.com/profile/SENIN_DUOLINGO_USERNAME" target="_blank" rel="noopener" data-az="Duolingo profili →" data-en="Duolingo profile →" data-ru="Профиль Duolingo →">Duolingo profili →</a>
+          </div>
+        </article>
+
+        <article class="lang-card">
+          <span class="level-pill">A2</span>
+          <h3 data-az="Rus dili" data-en="Russian" data-ru="Русский">Rus dili</h3>
+          <p data-az="Əsas ünsiyyət, gündəlik ifadələr və davamlı inkişaf mərhələsində." data-en="Elementary-plus communication, everyday phrases, and continuous practice." data-ru="Базовое общение, повседневные фразы и регулярная практика.">Əsas ünsiyyət, gündəlik ifadələr və davamlı inkişaf mərhələsində.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="github-stats" class="reveal">
+      <h2 data-az="Canlı GitHub Statistikası" data-en="Live GitHub Stats" data-ru="Статистика GitHub">Canlı GitHub Statistikası</h2>
+      <div class="github-stats">
+        <img
+          src="https://github-readme-stats.vercel.app/api?username=nihatumudlu1-dot&show_icons=true&theme=radical&hide_border=true&bg_color=141418&title_color=ef4444&icon_color=f87171&text_color=f4f4f5"
+          alt="GitHub Statistics"
+          loading="lazy"
+        />
+        <img
+          src="https://github-readme-stats.vercel.app/api/top-langs/?username=nihatumudlu1-dot&layout=compact&theme=radical&hide_border=true&bg_color=141418&title_color=ef4444&text_color=f4f4f5"
+          alt="Most Used Languages"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2 data-az="Bacarıqlar və Baza" data-en="Skills & Foundation" data-ru="Навыки и база">Bacarıqlar və Baza</h2>
       <div class="skills-box">
         <div class="skill-group">
           <strong>AI &amp; Data Science</strong>
           <span>Python, NumPy, Pandas, Scikit-Learn, TensorFlow</span>
         </div>
         <div class="skill-group">
-          <strong>Riyaziyyat</strong>
-          <span>Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar</span>
+          <strong data-az="Riyaziyyat" data-en="Mathematics" data-ru="Математика">Riyaziyyat</strong>
+          <span data-az="Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar" data-en="Complex Analysis, Differential Equations, Numerical Methods" data-ru="Комплексный анализ, дифференциальные уравнения, численные методы">Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar</span>
         </div>
         <div class="skill-group">
-          <strong>Mühit &amp; Kreativ</strong>
+          <strong data-az="Mühit & Kreativ" data-en="Tools & Creative" data-ru="Среда и креатив">Mühit &amp; Kreativ</strong>
           <span>GitHub, VS Code, PyCharm, Google Colab, pygame-ce, ursina</span>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Əlaqə və Sosial Linklər</h2>
+    <section id="contact" class="reveal">
+      <h2 data-az="Əlaqə və Mesaj Formu" data-en="Contact & Message Form" data-ru="Контакты и форма">Əlaqə və Mesaj Formu</h2>
       <div class="contact-card">
-        <p>
+        <p data-az="AI, Data Science, Python layihələri və ya komanda təşəbbüsləri üçün aşağıdakı formu doldura və ya sosial linklərdən yaza bilərsən."
+           data-en="Use the form below or reach out via social links for AI, Data Science, Python projects, or collaborations."
+           data-ru="Заполните форму ниже или напишите в соцсетях по вопросам AI, Data Science, Python и сотрудничества.">
           AI, Data Science, Python layihələri və ya komanda təşəbbüsləri üçün
-          aşağıdakı keçidlərlə əlaqə saxlaya bilərsən.
+          aşağıdakı formu doldura və ya sosial linklərdən yaza bilərsən.
         </p>
+
+        <form class="contact-form" action="https://formspree.io/f/SENIN_FORM_ID" method="POST">
+          <input type="text" name="name" placeholder="Adınız / Name / Имя" required />
+          <input type="email" name="email" placeholder="E-poçt / Email / E-mail" required />
+          <textarea name="message" placeholder="Mesajınız / Message / Сообщение" required></textarea>
+          <button class="btn primary" type="submit" style="width: fit-content;" data-az="Mesaj göndər" data-en="Send Message" data-ru="Отправить">Mesaj göndər</button>
+        </form>
+
         <div class="social-links">
-          <a class="btn primary" href="mailto:SENIN_EMAIL@gmail.com">E-poçt göndər</a>
+          <a class="btn" href="mailto:SENIN_EMAIL@gmail.com" data-az="Birbaşa e-poçt" data-en="Direct Email" data-ru="Прямой e-mail">Birbaşa e-poçt</a>
           <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/SENIN_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.duolingo.com/profile/SENIN_DUOLINGO_USERNAME" target="_blank" rel="noopener">Duolingo</a>
         </div>
       </div>
     </section>
   </main>
+
+  <button id="backToTop" type="button" aria-label="Yuxarı qayıt">↑</button>
 
   <footer>
     <div class="wrap footer-inner">
@@ -471,5 +754,62 @@
       <span>Cloudflare Pages · GitHub</span>
     </div>
   </footer>
+
+  <script>
+    // 1. AZ / EN / RU Dil Dəyişdirici
+    const langBtns = document.querySelectorAll(".lang-btn");
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      langBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+      document.querySelectorAll("[data-az][data-en][data-ru]").forEach((el) => {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+    }
+
+    langBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+    });
+
+    // 2. Layihə Filtri
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.classList.toggle("hidden", !(filter === "all" || cat === filter));
+        });
+      });
+    });
+
+    // 3. Scroll Animasiyası
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // 4. Yuxarı Qayıt
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 320);
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
