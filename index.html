@@ -730,17 +730,40 @@
         </p>
 
         <form class="contact-form" action="https://formspree.io/f/SENIN_FORM_ID" method="POST">
-          <input type="text" name="name" placeholder="Adınız / Name / Имя" required />
-          <input type="email" name="email" placeholder="E-poçt / Email / E-mail" required />
-          <textarea name="message" placeholder="Mesajınız / Message / Сообщение" required></textarea>
+          <input
+            type="text"
+            name="name"
+            placeholder="Adınız"
+            data-placeholder-az="Adınız"
+            data-placeholder-en="Your Name"
+            data-placeholder-ru="Ваше имя"
+            required
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="E-poçt ünvanınız"
+            data-placeholder-az="E-poçt ünvanınız"
+            data-placeholder-en="Your Email"
+            data-placeholder-ru="Ваш E-mail"
+            required
+          />
+          <textarea
+            name="message"
+            placeholder="Mesajınız"
+            data-placeholder-az="Mesajınız"
+            data-placeholder-en="Your Message"
+            data-placeholder-ru="Ваше сообщение"
+            required
+          ></textarea>
           <button class="btn primary" type="submit" style="width: fit-content;" data-az="Mesaj göndər" data-en="Send Message" data-ru="Отправить">Mesaj göndər</button>
         </form>
 
         <div class="social-links">
-          <a class="btn" href="mailto:SENIN_EMAIL@gmail.com" data-az="Birbaşa e-poçt" data-en="Direct Email" data-ru="Прямой e-mail">Birbaşa e-poçt</a>
+          <a class="btn" href="mailto:nihatumudlu1@gmail.com" data-az="Birbaşa e-poçt" data-en="Direct Email" data-ru="Прямой e-mail">Birbaşa e-poçt</a>
           <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/SENIN_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://www.duolingo.com/profile/SENIN_DUOLINGO_USERNAME" target="_blank" rel="noopener">Duolingo</a>
+          <a class="btn" href="https://www.linkedin.com/in/https://www.linkedin.com/in/nihat-umudlu-1b4105385/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BzsGf7OVGTgyJ02IqzDUIug%3D%3D" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.duolingo.com/profile/nihatumudlu" target="_blank" rel="noopener">Duolingo</a>
         </div>
       </div>
     </section>
@@ -756,22 +779,45 @@
   </footer>
 
   <script>
-    // 1. AZ / EN / RU Dil Dəyişdirici
+    // 1. AZ / EN / RU Dil Dəyişdirici + Avtomatik Dil Seçimi
     const langBtns = document.querySelectorAll(".lang-btn");
+    const supportedLangs = ["az", "en", "ru"];
 
     function setLanguage(lang) {
-      document.documentElement.lang = lang;
+      const targetLang = supportedLangs.includes(lang) ? lang : "az";
+      document.documentElement.lang = targetLang;
+      localStorage.setItem("portfolio_lang", targetLang);
+
       langBtns.forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === targetLang);
       });
+
       document.querySelectorAll("[data-az][data-en][data-ru]").forEach((el) => {
-        el.textContent = el.getAttribute("data-" + lang);
+        el.textContent = el.getAttribute("data-" + targetLang);
       });
+
+      document.querySelectorAll("[data-placeholder-az][data-placeholder-en][data-placeholder-ru]").forEach((el) => {
+        el.placeholder = el.getAttribute("data-placeholder-" + targetLang);
+      });
+    }
+
+    function detectInitialLanguage() {
+      const savedLang = localStorage.getItem("portfolio_lang");
+      if (savedLang && supportedLangs.includes(savedLang)) {
+        return savedLang;
+      }
+
+      const browserLang = (navigator.language || "az").toLowerCase();
+      if (browserLang.startsWith("ru")) return "ru";
+      if (browserLang.startsWith("en")) return "en";
+      return "az";
     }
 
     langBtns.forEach((btn) => {
       btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
     });
+
+    setLanguage(detectInitialLanguage());
 
     // 2. Layihə Filtri
     const filterBtns = document.querySelectorAll(".filter-btn");
