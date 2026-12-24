@@ -63,6 +63,7 @@
       display: flex;
       gap: 18px;
       font-size: 0.95rem;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -114,6 +115,12 @@
       border: 1px solid var(--border);
       color: var(--text);
       background: var(--surface);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
     }
 
     .btn.primary {
@@ -196,12 +203,37 @@
       font-size: 0.92rem;
     }
 
+    .contact-card {
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
     footer {
       margin-top: 40px;
       padding: 24px 0 44px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -216,6 +248,7 @@
       <nav class="nav-links">
         <a href="#projects">Layihələr</a>
         <a href="#skills">Bacarıqlar</a>
+        <a href="#contact">Əlaqə</a>
         <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -231,7 +264,7 @@
       </p>
       <div class="btns">
         <a class="btn primary" href="#projects">Layihələrə bax</a>
-        <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub Profili</a>
+        <a class="btn" href="#contact">Əlaqə saxla</a>
       </div>
     </section>
 
@@ -292,10 +325,25 @@
         </div>
       </div>
     </section>
+
+    <section id="contact">
+      <h2>Əlaqə və Sosial Linklər</h2>
+      <div class="contact-card">
+        <p>
+          AI, Data Science və Python layihələri üzrə əməkdaşlıq, təcrübə və ya
+          sadəcə tanışlıq üçün mənimlə aşağıdakı linklərdən əlaqə saxlaya bilərsən.
+        </p>
+        <div class="social-links">
+          <a class="btn primary" href="mailto:SENIN_EMAIL@gmail.com">E-poçt göndər</a>
+          <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/SENIN_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+    <div class="wrap footer-inner">
       <span>© 2026 Umudlu Nihat</span>
       <span>Cloudflare Pages · GitHub</span>
     </div>
