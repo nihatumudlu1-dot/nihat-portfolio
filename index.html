@@ -295,7 +295,6 @@
     .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
     .btn.primary:hover { background: var(--red-dark); }
 
-    /* Brend rəngli sosial düymələr */
     .btn.whatsapp {
       background: rgba(37, 211, 102, 0.16);
       border-color: rgba(37, 211, 102, 0.50);
@@ -1048,7 +1047,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.31a1.5 1.5 0 0 0-1.63-.24L2.46 10.38c-1.15.47-1.13 2.1.03 2.54l4.53 1.7 1.75 5.45c.33 1.02 1.62 1.33 2.38.57l2.53-2.53 4.86 3.57c.83.61 2.01.16 2.22-.85L23.95 5.05a1.5 1.5 0 0 0-2.01-1.74ZM9.74 14.37l8.9-7.95-7.17 9.19-.27 3.24-1.46-4.48Z"/></svg>
               <span>Telegram</span>
             </a>
-            <button class="btn copy-btn" type="button" data-copy="https://t.me/nihatumudlu" aria-label="Copy Telegram link">📋</button>
+            <button class="btn copy-btn" type="button" data-copy="https://t.me/Nikooo" aria-label="Copy Telegram link">📋</button>
           </div>
 
           <div class="social-group">
@@ -1133,6 +1132,7 @@
 
   <script>
     const GITHUB_USER = "nihatumudlu1-dot";
+    const GITHUB_CACHE_KEY = "nihat_github_cache_v1";
     const CERTIFICATES = [
       {
         title: { az: "Elements of AI", en: "Elements of AI", ru: "Elements of AI" },
@@ -1335,46 +1335,75 @@
       return "ai";
     }
 
+    function renderSyncedRepos(repos, byteMap) {
+      if (!Array.isArray(repos) || !repos.length) return;
+      if (repoCountNum) repoCountNum.textContent = `${repos.length}+`;
+
+      const existingNames = new Set(
+        Array.from(repoGrid.querySelectorAll(".card h3")).map((h) => h.textContent.trim().toLowerCase())
+      );
+
+      const lang = getLang();
+      const cta = lang === "en" ? "Open Repo →" : lang === "ru" ? "Открыть репо →" : "Repoya aç →";
+
+      repos.slice(0, 12).forEach((repo) => {
+        const key = (repo.name || "").toLowerCase();
+        if (!key || existingNames.has(key)) return;
+        existingNames.add(key);
+        const article = document.createElement("article");
+        article.className = "card";
+        article.setAttribute("data-category", classifyRepo(repo));
+        const updated = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString() : "";
+        const stack = [repo.language, updated].filter(Boolean).join(" · ") || "GitHub";
+        article.innerHTML = `
+          <h3>${repo.name}</h3>
+          <p>${repo.description || "GitHub repositoriyası"}</p>
+          <div class="stack">${stack}</div>
+          <a href="${repo.html_url}" target="_blank" rel="noopener">${cta}</a>
+        `;
+        repoGrid.prepend(article);
+      });
+      applyFilter();
+
+      const entries = Object.entries(byteMap || {}).sort((a, b) => b[1] - a[1]);
+      const total = entries.reduce((s, [, v]) => s + v, 0);
+      if (total && liveLangBars) {
+        liveLangBars.innerHTML = entries.slice(0, 6).map(([langName, bytes]) => {
+          const pct = ((bytes / total) * 100).toFixed(1);
+          return `
+            <div class="skill-group">
+              <strong>${langName} — ${pct}%</strong>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
     async function syncGitHubPortfolio() {
+      let cached = null;
       try {
-        const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
+        cached = JSON.parse(localStorage.getItem(GITHUB_CACHE_KEY) || "null");
+        if (cached && Array.isArray(cached.repos)) {
+          renderSyncedRepos(cached.repos, cached.byteMap || {});
+        }
+      } catch {}
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`,
+          { cache: "no-store" }
+        );
         if (!res.ok) throw new Error("API status");
         const repos = (await res.json()).filter((r) => !r.fork);
         if (!repos.length) return;
-
-        if (repoCountNum) repoCountNum.textContent = `${repos.length}+`;
-
-        const existingNames = new Set(
-          Array.from(repoGrid.querySelectorAll(".card h3")).map((h) => h.textContent.trim().toLowerCase())
-        );
-
-        const lang = getLang();
-        const cta = lang === "en" ? "Open Repo →" : lang === "ru" ? "Открыть репо →" : "Repoya aç →";
-
-        repos.slice(0, 12).forEach((repo) => {
-          const key = repo.name.toLowerCase();
-          if (existingNames.has(key)) return;
-          const article = document.createElement("article");
-          article.className = "card";
-          article.setAttribute("data-category", classifyRepo(repo));
-          const updated = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString() : "";
-          const stack = [repo.language, updated].filter(Boolean).join(" · ") || "GitHub";
-          article.innerHTML = `
-            <h3>${repo.name}</h3>
-            <p>${repo.description || "GitHub repositoriyası"}</p>
-            <div class="stack">${stack}</div>
-            <a href="${repo.html_url}" target="_blank" rel="noopener">${cta}</a>
-          `;
-          repoGrid.prepend(article);
-        });
-        applyFilter();
 
         const byteMap = {};
         await Promise.all(
           repos.slice(0, 20).map(async (repo) => {
             if (!repo.languages_url) return;
             try {
-              const lr = await fetch(repo.languages_url);
+              const lr = await fetch(repo.languages_url, { cache: "no-store" });
               if (!lr.ok) return;
               const langs = await lr.json();
               for (const [k, v] of Object.entries(langs)) byteMap[k] = (byteMap[k] || 0) + v;
@@ -1382,25 +1411,25 @@
           })
         );
 
-        const entries = Object.entries(byteMap).sort((a, b) => b[1] - a[1]);
-        const total = entries.reduce((s, [, v]) => s + v, 0);
-        if (total && liveLangBars) {
-          liveLangBars.innerHTML = entries.slice(0, 6).map(([langName, bytes]) => {
-            const pct = ((bytes / total) * 100).toFixed(1);
-            return `
-              <div class="skill-group">
-                <strong>${langName} — ${pct}%</strong>
-                <div class="lang-bar-track"><div class="lang-bar-fill" style="width:${pct}%"></div></div>
-              </div>
-            `;
-          }).join("");
-        }
+        renderSyncedRepos(repos, byteMap);
+
+        try {
+          localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({
+            repos: repos.slice(0, 30),
+            byteMap,
+            savedAt: Date.now()
+          }));
+        } catch {}
 
         if (syncStatus) {
           syncStatus.textContent = `GitHub canlı: ${repos.length} repo · ${new Date().toLocaleTimeString()}`;
         }
       } catch {
-        if (syncStatus) syncStatus.textContent = "GitHub ehtiyat siyahı göstərilir.";
+        if (syncStatus) {
+          syncStatus.textContent = cached
+            ? "GitHub yaddaşdakı son siyahı göstərilir."
+            : "GitHub ehtiyat siyahı göstərilir.";
+        }
       }
     }
 
