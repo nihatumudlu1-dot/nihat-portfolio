@@ -122,9 +122,7 @@
       color: #fff;
     }
 
-    .hero {
-      padding: 54px 0 28px;
-    }
+    .hero { padding: 54px 0 28px; }
 
     .hero-top {
       display: flex;
@@ -133,9 +131,7 @@
       flex-wrap: wrap;
     }
 
-    .avatar-wrap {
-      flex-shrink: 0;
-    }
+    .avatar-wrap { flex-shrink: 0; }
 
     .avatar {
       width: 128px;
@@ -148,10 +144,7 @@
       background: var(--surface-2);
     }
 
-    .hero-info {
-      flex: 1;
-      min-width: 260px;
-    }
+    .hero-info { flex: 1; min-width: 260px; }
 
     .badge {
       display: inline-block;
@@ -194,7 +187,6 @@
       box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
     }
 
-    /* Dostundakı kimi rəqəmli 3x2 göstərici paneli */
     .quick-metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -217,9 +209,7 @@
       transition: transform 0.16s ease;
     }
 
-    .metric-item:hover {
-      transform: translateY(-1px);
-    }
+    .metric-item:hover { transform: translateY(-1px); }
 
     .metric-num {
       font-size: 1.45rem;
@@ -228,12 +218,8 @@
       line-height: 1;
     }
 
-    .metric-label {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .metric-label { font-size: 0.9rem; color: var(--muted); }
 
-    /* GitHub nöqtəli fəallıq qrafiki */
     .contrib-box {
       margin: 14px 0 22px;
       padding: 16px 18px;
@@ -280,11 +266,7 @@
     .contrib-cell.l3 { background: rgba(239, 68, 68, 0.82); }
     .contrib-cell.l4 { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.55); }
 
-    .btns {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .btn {
       padding: 11px 18px;
@@ -340,12 +322,231 @@
       padding-left: 12px;
     }
 
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+    /* Çoxlu sertifikat karuseli (swipe + düymələr + modal) */
+    .cert-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
     }
+
+    .cert-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cert-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .cert-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cert-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cert-nav-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .cert-viewport {
+      overflow: hidden;
+      border-radius: 14px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .cert-track {
+      display: flex;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cert-slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: minmax(220px, 310px) 1fr;
+      gap: 20px;
+      align-items: center;
+      background: rgba(14, 14, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .cert-preview {
+      position: relative;
+      height: 195px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(239, 68, 68, 0.25), transparent 60%),
+        #121216;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cert-doc-placeholder {
+      text-align: center;
+      padding: 16px;
+    }
+
+    .cert-doc-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .cert-doc-label {
+      font-size: 0.85rem;
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .cert-zoom-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(9, 9, 11, 0.88);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cert-meta h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .cert-issuer { color: #fca5a5; font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+    .cert-meta p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+
+    .cert-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .cert-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cert-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cert-dot.active {
+      width: 28px;
+      background: var(--red);
+    }
+
+    /* Tam ekran baxış modalı */
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .cert-modal.open { display: flex; }
+
+    .cert-modal-card {
+      width: min(880px, 100%);
+      max-height: 90vh;
+      background: #141418;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cert-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cert-modal-close {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cert-modal-body {
+      flex: 1;
+      min-height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b0b0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-modal-body img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+
+    .cert-modal-body iframe {
+      width: 100%;
+      height: 68vh;
+      border: none;
+    }
+
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 
     .filter-btn {
       background: var(--surface);
@@ -359,16 +560,8 @@
       transition: all 0.18s ease;
     }
 
-    .filter-btn:hover {
-      border-color: var(--red);
-      color: var(--text);
-    }
-
-    .filter-btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
+    .filter-btn:hover { border-color: var(--red); color: var(--text); }
+    .filter-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
 
     .grid {
       display: grid;
@@ -388,28 +581,12 @@
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--red);
-    }
-
+    .card:hover { transform: translateY(-3px); border-color: var(--red); }
     .card.hidden { display: none; }
-
     .card h3 { font-size: 1.08rem; }
     .card p { color: var(--muted); font-size: 0.94rem; flex: 1; }
-
-    .stack {
-      font-size: 0.82rem;
-      color: #fca5a5;
-    }
-
-    .card a {
-      color: #f87171;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
+    .stack { font-size: 0.82rem; color: #fca5a5; }
+    .card a { color: #f87171; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
     .card a:hover { text-decoration: underline; }
 
     .github-stats {
@@ -457,18 +634,8 @@
       font-weight: 700;
     }
 
-    .info-box h3,
-    .lang-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .info-box p,
-    .lang-card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      flex: 1;
-    }
+    .info-box h3, .lang-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .info-box p, .lang-card p { color: var(--muted); font-size: 0.93rem; flex: 1; }
 
     .lang-footer {
       margin-top: 14px;
@@ -479,13 +646,7 @@
       flex-wrap: wrap;
     }
 
-    .lang-link {
-      color: #f87171;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
+    .lang-link { color: #f87171; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
     .lang-link:hover { text-decoration: underline; }
 
     .skills-box {
@@ -502,16 +663,8 @@
       backdrop-filter: blur(8px);
     }
 
-    .skill-group strong {
-      display: block;
-      color: #fca5a5;
-      margin-bottom: 6px;
-    }
-
-    .skill-group span {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .skill-group strong { display: block; color: #fca5a5; margin-bottom: 6px; }
+    .skill-group span { color: var(--muted); font-size: 0.92rem; }
 
     .contact-card {
       background: linear-gradient(135deg, rgba(28, 22, 24, 0.92), rgba(20, 20, 24, 0.92));
@@ -524,23 +677,9 @@
       backdrop-filter: blur(8px);
     }
 
-    .contact-card p {
-      color: var(--muted);
-      max-width: 680px;
-    }
-
-    .contact-topics-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fca5a5;
-      margin-bottom: 8px;
-    }
-
-    .topic-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .contact-card p { color: var(--muted); max-width: 680px; }
+    .contact-topics-title { font-size: 0.95rem; font-weight: 700; color: #fca5a5; margin-bottom: 8px; }
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .topic-chip {
       display: inline-flex;
@@ -564,11 +703,7 @@
       transform: translateY(-2px);
     }
 
-    .contact-form {
-      display: grid;
-      gap: 12px;
-      max-width: 620px;
-    }
+    .contact-form { display: grid; gap: 12px; max-width: 620px; }
 
     .contact-form input,
     .contact-form textarea {
@@ -585,33 +720,13 @@
     }
 
     .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: var(--red);
-    }
+    .contact-form textarea:focus { border-color: var(--red); }
+    .contact-form textarea { min-height: 110px; resize: vertical; }
 
-    .contact-form textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
+    .social-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; align-items: center; }
+    .social-group { display: inline-flex; gap: 6px; align-items: center; }
 
-    .social-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-      align-items: center;
-    }
-
-    .social-group {
-      display: inline-flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    /* Mobil üçün alt naviqasiya paneli */
-    .bottom-dock {
-      display: none;
-    }
+    .bottom-dock { display: none; }
 
     .toast {
       position: fixed;
@@ -632,21 +747,10 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     #backToTop {
       position: fixed;
@@ -667,16 +771,8 @@
       z-index: 30;
     }
 
-    #backToTop.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    #backToTop:hover {
-      background: var(--red);
-      border-color: var(--red);
-    }
+    #backToTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #backToTop:hover { background: var(--red); border-color: var(--red); }
 
     footer {
       margin-top: 40px;
@@ -686,21 +782,13 @@
       font-size: 0.9rem;
     }
 
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
     @media (max-width: 720px) {
       body { padding-bottom: 72px; }
-      .quick-metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .contrib-grid {
-        grid-template-columns: repeat(20, 1fr);
-      }
+      .quick-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contrib-grid { grid-template-columns: repeat(20, 1fr); }
+      .cert-slide { grid-template-columns: 1fr; }
       .bottom-dock {
         display: flex;
         position: fixed;
@@ -723,17 +811,10 @@
         font-weight: 600;
         padding: 6px 8px;
         border-radius: 10px;
-        position: relative;
       }
       .bottom-dock a.active,
-      .bottom-dock a:hover {
-        color: #fff;
-        background: rgba(239, 68, 68, 0.16);
-      }
-      #backToTop {
-        bottom: 78px;
-        right: 14px;
-      }
+      .bottom-dock a:hover { color: #fff; background: rgba(239, 68, 68, 0.16); }
+      #backToTop { bottom: 78px; right: 14px; }
     }
   </style>
 </head>
@@ -743,9 +824,9 @@
       <a class="brand" href="#">nihat<span>.</span>ai</a>
       <nav class="nav-links">
         <a href="#journey" data-az="Yol & Uğurlar" data-en="Journey" data-ru="Опыт">Yol &amp; Uğurlar</a>
+        <a href="#certificates" data-az="Sertifikatlar" data-en="Certificates" data-ru="Сертификаты">Sertifikatlar</a>
         <a href="#projects" data-az="Layihələr" data-en="Projects" data-ru="Проекты">Layihələr</a>
         <a href="#languages" data-az="Dillər" data-en="Languages" data-ru="Языки">Dillər</a>
-        <a href="#skills" data-az="Bacarıqlar" data-en="Skills" data-ru="Навыки">Bacarıqlar</a>
         <a href="#contact" data-az="Əlaqə" data-en="Contact" data-ru="Контакты">Əlaqə</a>
         <div class="lang-switcher" aria-label="Language switcher">
           <button class="lang-btn active" type="button" data-lang="az">AZ</button>
@@ -789,15 +870,14 @@
         </div>
       </div>
 
-      <!-- Rəqəmli qısa göstəricilər bloku -->
       <div class="quick-metrics">
         <a class="metric-item" href="#projects">
           <span class="metric-num">5+</span>
           <span class="metric-label" data-az="layihə" data-en="projects" data-ru="проектов">layihə</span>
         </a>
-        <a class="metric-item" href="#journey">
-          <span class="metric-num">4</span>
-          <span class="metric-label" data-az="təcrübə" data-en="experiences" data-ru="опыт">təcrübə</span>
+        <a class="metric-item" href="#certificates">
+          <span class="metric-num" id="certCountNum">1</span>
+          <span class="metric-label" data-az="sertifikat" data-en="certificate" data-ru="сертификат">sertifikat</span>
         </a>
         <a class="metric-item" href="#journey">
           <span class="metric-num">1</span>
@@ -817,13 +897,32 @@
         </a>
       </div>
 
-      <!-- GitHub nöqtəli fəallıq qrafiki -->
       <div class="contrib-box">
         <div class="contrib-head">
           <span data-az="GitHub fəallığı · 2026" data-en="GitHub Activity · 2026" data-ru="Активность GitHub · 2026">GitHub fəallığı · 2026</span>
           <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">@nihatumudlu1-dot →</a>
         </div>
         <div class="contrib-grid" id="contribGrid" aria-label="GitHub contribution visual"></div>
+      </div>
+    </section>
+
+    <!-- Çoxlu sertifikat karuseli -->
+    <section id="certificates" class="reveal">
+      <h2 data-az="Sertifikatlar" data-en="Certificates" data-ru="Сертификаты">Sertifikatlar</h2>
+      <div class="cert-shell">
+        <div class="cert-top-bar">
+          <span class="cert-counter" id="certCounter">1 / 1</span>
+          <div class="cert-controls">
+            <button class="cert-nav-btn" type="button" id="certPrev" aria-label="Əvvəlki sertifikat">‹</button>
+            <button class="cert-nav-btn" type="button" id="certNext" aria-label="Növbəti sertifikat">›</button>
+          </div>
+        </div>
+
+        <div class="cert-viewport" id="certViewport">
+          <div class="cert-track" id="certTrack"></div>
+        </div>
+
+        <div class="cert-dots" id="certDots" aria-label="Certificate slides"></div>
       </div>
     </section>
 
@@ -1032,32 +1131,9 @@
         </p>
 
         <form class="contact-form" action="https://formspree.io/f/maejlroz" method="POST">
-          <input
-            type="text"
-            name="name"
-            placeholder="Adınız"
-            data-placeholder-az="Adınız"
-            data-placeholder-en="Your Name"
-            data-placeholder-ru="Ваше имя"
-            required
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="E-poçt ünvanınız"
-            data-placeholder-az="E-poçt ünvanınız"
-            data-placeholder-en="Your Email"
-            data-placeholder-ru="Ваш E-mail"
-            required
-          />
-          <textarea
-            name="message"
-            placeholder="Mesajınız"
-            data-placeholder-az="Mesajınız"
-            data-placeholder-en="Your Message"
-            data-placeholder-ru="Ваше сообщение"
-            required
-          ></textarea>
+          <input type="text" name="name" placeholder="Adınız" data-placeholder-az="Adınız" data-placeholder-en="Your Name" data-placeholder-ru="Ваше имя" required />
+          <input type="email" name="email" placeholder="E-poçt ünvanınız" data-placeholder-az="E-poçt ünvanınız" data-placeholder-en="Your Email" data-placeholder-ru="Ваш E-mail" required />
+          <textarea name="message" placeholder="Mesajınız" data-placeholder-az="Mesajınız" data-placeholder-en="Your Message" data-placeholder-ru="Ваше сообщение" required></textarea>
           <button class="btn primary" type="submit" style="width: fit-content;" data-az="Mesaj göndər" data-en="Send Message" data-ru="Отправить">Mesaj göndər</button>
         </form>
 
@@ -1066,32 +1142,26 @@
             <a class="btn whatsapp" href="https://wa.me/994508560205" target="_blank" rel="noopener">WhatsApp</a>
             <button class="btn copy-btn" type="button" data-copy="+994508560205" aria-label="Copy phone number">📋</button>
           </div>
-
           <div class="social-group">
             <a class="btn" href="mailto:nihatumudlu1@gmail.com" data-az="Birbaşa e-poçt" data-en="Direct Email" data-ru="Прямой e-mail">Birbaşa e-poçt</a>
             <button class="btn copy-btn" type="button" data-copy="nihatumudlu1@gmail.com" data-az="Kopyala" data-en="Copy" data-ru="Копировать">Kopyala</button>
           </div>
-
           <div class="social-group">
             <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
             <button class="btn copy-btn" type="button" data-copy="https://github.com/nihatumudlu1-dot" aria-label="Copy GitHub link">📋</button>
           </div>
-
           <div class="social-group">
             <a class="btn" href="https://www.linkedin.com/in/nihat-umudlu-1b4105385/" target="_blank" rel="noopener">LinkedIn</a>
             <button class="btn copy-btn" type="button" data-copy="https://www.linkedin.com/in/nihat-umudlu-1b4105385/" aria-label="Copy LinkedIn link">📋</button>
           </div>
-
           <div class="social-group">
             <a class="btn" href="https://www.instagram.com/n1ko.y/" target="_blank" rel="noopener">Instagram</a>
             <button class="btn copy-btn" type="button" data-copy="https://www.instagram.com/n1ko.y/" aria-label="Copy Instagram link">📋</button>
           </div>
-
           <div class="social-group">
             <a class="btn" href="https://www.tiktok.com/@n1ko.y" target="_blank" rel="noopener">TikTok</a>
             <button class="btn copy-btn" type="button" data-copy="https://www.tiktok.com/@n1ko.y" aria-label="Copy TikTok link">📋</button>
           </div>
-
           <div class="social-group">
             <a class="btn" href="https://www.duolingo.com/profile/nihatumudlu" target="_blank" rel="noopener">Duolingo</a>
             <button class="btn copy-btn" type="button" data-copy="https://www.duolingo.com/profile/nihatumudlu" aria-label="Copy Duolingo link">📋</button>
@@ -1101,12 +1171,22 @@
     </section>
   </main>
 
-  <!-- Mobil alt naviqasiya paneli -->
+  <!-- Sertifikat böyüdülmüş baxış modalı -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="cert-modal-card">
+      <div class="cert-modal-head">
+        <strong id="certModalTitle">Sertifikat</strong>
+        <button class="cert-modal-close" type="button" id="certModalClose">✕</button>
+      </div>
+      <div class="cert-modal-body" id="certModalBody"></div>
+    </div>
+  </div>
+
   <nav class="bottom-dock" aria-label="Mobile quick navigation">
     <a href="#overview" class="active" data-az="Ümumi" data-en="Home" data-ru="Главная">Ümumi</a>
+    <a href="#certificates" data-az="Sertifikat" data-en="Certs" data-ru="Сертиф.">Sertifikat</a>
     <a href="#journey" data-az="Təcrübə" data-en="Journey" data-ru="Опыт">Təcrübə</a>
     <a href="#projects" data-az="Layihələr" data-en="Projects" data-ru="Проекты">Layihələr</a>
-    <a href="#languages" data-az="Dillər" data-en="Languages" data-ru="Языки">Dillər</a>
     <a href="#contact" data-az="Əlaqə" data-en="Contact" data-ru="Контакт">Əlaqə</a>
   </nav>
 
@@ -1121,7 +1201,134 @@
   </footer>
 
   <script>
-    // GitHub fəallıq nöqtə qrafiki (dekorativ + sabit qırmızı-qara ton)
+    // Gələcəkdə yeni sertifikat alanda sadəcə bu siyahıya 1 obyekt əlavə et:
+    const CERTIFICATES = [
+      {
+        title: {
+          az: "Elements of AI",
+          en: "Elements of AI",
+          ru: "Elements of AI"
+        },
+        issuer: {
+          az: "University of Helsinki & MinnaLearn",
+          en: "University of Helsinki & MinnaLearn",
+          ru: "University of Helsinki & MinnaLearn"
+        },
+        desc: {
+          az: "Süni intellektin əsasları, maşın öyrənməsi və ehtimal yanaşmaları üzrə sertifikat.",
+          en: "Certificate in foundations of artificial intelligence, machine learning, and probabilistic reasoning.",
+          ru: "Сертификат по основам искусственного интеллекта, машинного обучения и вероятностного подхода."
+        },
+        file: "./elementsofai.pdf",
+        previewImage: "" // İstəsən, sertifikatın PNG/JPG şəklinin yolunu bura yaz (məs: "./elementsofai.jpg")
+      }
+    ];
+
+    const certTrack = document.getElementById("certTrack");
+    const certDots = document.getElementById("certDots");
+    const certCounter = document.getElementById("certCounter");
+    const certCountNum = document.getElementById("certCountNum");
+    const certModal = document.getElementById("certModal");
+    const certModalTitle = document.getElementById("certModalTitle");
+    const certModalBody = document.getElementById("certModalBody");
+    let certIndex = 0;
+
+    function getLang() {
+      return document.documentElement.lang || "az";
+    }
+
+    function openCertModal(cert) {
+      const lang = getLang();
+      certModalTitle.textContent = cert.title[lang] || cert.title.az;
+      if (cert.previewImage) {
+        certModalBody.innerHTML = `<img src="${cert.previewImage}" alt="${cert.title.az}" />`;
+      } else {
+        certModalBody.innerHTML = `<iframe src="${cert.file}" title="${cert.title.az}"></iframe>`;
+      }
+      certModal.classList.add("open");
+    }
+
+    function renderCertificates() {
+      const lang = getLang();
+      if (certCountNum) certCountNum.textContent = String(CERTIFICATES.length);
+
+      certTrack.innerHTML = CERTIFICATES.map((cert, idx) => {
+        const previewHtml = cert.previewImage
+          ? `<img src="${cert.previewImage}" alt="${cert.title.az}" />`
+          : `<div class="cert-doc-placeholder"><span class="cert-doc-icon">📄</span><span class="cert-doc-label">PDF Sertifikat</span></div>`;
+
+        const openLabel = lang === "en" ? "Open full view" : lang === "ru" ? "Открыть" : "Tam aç";
+        const downloadLabel = lang === "en" ? "Download" : lang === "ru" ? "Скачать" : "Yüklə";
+        const zoomLabel = lang === "en" ? "Tap to inspect" : lang === "ru" ? "Открыть экран" : "Baxmaq üçün bas";
+
+        return `
+          <div class="cert-slide" data-index="${idx}">
+            <div class="cert-preview" data-open-cert="${idx}" role="button" tabindex="0">
+              ${previewHtml}
+              <span class="cert-zoom-tag">${zoomLabel}</span>
+            </div>
+            <div class="cert-meta">
+              <h3>${cert.title[lang] || cert.title.az}</h3>
+              <div class="cert-issuer">${cert.issuer[lang] || cert.issuer.az}</div>
+              <p>${cert.desc[lang] || cert.desc.az}</p>
+              <div class="cert-actions">
+                <button class="btn primary" type="button" data-open-cert="${idx}">${openLabel}</button>
+                <a class="btn" href="${cert.file}" download>${downloadLabel}</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      certDots.innerHTML = CERTIFICATES.map((_, idx) =>
+        `<button class="cert-dot ${idx === certIndex ? "active" : ""}" type="button" data-dot="${idx}" aria-label="Sertifikat ${idx + 1}"></button>`
+      ).join("");
+
+      certTrack.querySelectorAll("[data-open-cert]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const i = Number(el.getAttribute("data-open-cert"));
+          openCertModal(CERTIFICATES[i]);
+        });
+      });
+
+      certDots.querySelectorAll("[data-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => goToCert(Number(dot.getAttribute("data-dot"))));
+      });
+
+      goToCert(certIndex);
+    }
+
+    function goToCert(idx) {
+      const total = CERTIFICATES.length;
+      certIndex = ((idx % total) + total) % total;
+      certTrack.style.transform = `translateX(-${certIndex * 100}%)`;
+      certCounter.textContent = `${certIndex + 1} / ${total}`;
+      certDots.querySelectorAll(".cert-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === certIndex);
+      });
+    }
+
+    document.getElementById("certPrev").addEventListener("click", () => goToCert(certIndex - 1));
+    document.getElementById("certNext").addEventListener("click", () => goToCert(certIndex + 1));
+    document.getElementById("certModalClose").addEventListener("click", () => certModal.classList.remove("open"));
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) certModal.classList.remove("open");
+    });
+
+    // Barmaqla sağa-sola swipe dəstəyi
+    const certViewport = document.getElementById("certViewport");
+    let touchStartX = 0;
+    certViewport.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    certViewport.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        goToCert(diff < 0 ? certIndex + 1 : certIndex - 1);
+      }
+    }, { passive: true });
+
+    // GitHub fəallıq nöqtə qrafiki
     const contribGrid = document.getElementById("contribGrid");
     if (contribGrid) {
       const levels = [0, 0, 1, 0, 2, 1, 0, 0, 1, 2, 3, 1, 0, 0, 1, 4, 2, 0, 1, 0, 2, 3, 1, 0];
@@ -1135,11 +1342,7 @@
 
     const langBtns = document.querySelectorAll(".lang-btn");
     const supportedLangs = ["az", "en", "ru"];
-    const toastMessages = {
-      az: "Kopyalandı",
-      en: "Copied",
-      ru: "Скопировано"
-    };
+    const toastMessages = { az: "Kopyalandı", en: "Copied", ru: "Скопировано" };
 
     function setLanguage(lang) {
       const targetLang = supportedLangs.includes(lang) ? lang : "az";
@@ -1157,14 +1360,13 @@
       document.querySelectorAll("[data-placeholder-az][data-placeholder-en][data-placeholder-ru]").forEach((el) => {
         el.placeholder = el.getAttribute("data-placeholder-" + targetLang);
       });
+
+      renderCertificates();
     }
 
     function detectInitialLanguage() {
       const savedLang = localStorage.getItem("portfolio_lang");
-      if (savedLang && supportedLangs.includes(savedLang)) {
-        return savedLang;
-      }
-
+      if (savedLang && supportedLangs.includes(savedLang)) return savedLang;
       const browserLang = (navigator.language || "az").toLowerCase();
       if (browserLang.startsWith("ru")) return "ru";
       if (browserLang.startsWith("en")) return "en";
@@ -1190,9 +1392,7 @@
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const value = btn.getAttribute("data-copy");
-        const lang = document.documentElement.lang || "az";
-        const msg = toastMessages[lang] || toastMessages.az;
-
+        const msg = toastMessages[getLang()] || toastMessages.az;
         try {
           await navigator.clipboard.writeText(value);
         } catch {
@@ -1203,7 +1403,6 @@
           document.execCommand("copy");
           document.body.removeChild(temp);
         }
-
         const originalText = btn.textContent;
         if (originalText !== "📋") {
           btn.textContent = msg;
@@ -1215,13 +1414,11 @@
 
     const filterBtns = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll(".card");
-
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const filter = btn.getAttribute("data-filter");
-
         cards.forEach((card) => {
           const cat = card.getAttribute("data-category");
           card.classList.toggle("hidden", !(filter === "all" || cat === filter));
@@ -1244,9 +1441,7 @@
     window.addEventListener("scroll", () => {
       backToTop.classList.toggle("show", window.scrollY > 320);
     });
-    backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   </script>
 </body>
 </html>
