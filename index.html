@@ -519,7 +519,55 @@
     .filter-btn:hover { border-color: var(--red); color: var(--text); }
     .filter-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    /* Kitab / səhifə kimi yan-yana vərəqlənən layihə bölməsi */
+    .book-shell {
+      background: linear-gradient(90deg, rgba(16, 16, 20, 0.94) 0%, rgba(24, 22, 26, 0.92) 50%, rgba(16, 16, 20, 0.94) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .book-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .book-page-indicator {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .book-viewport {
+      overflow: hidden;
+      border-radius: 14px;
+      touch-action: pan-y;
+      user-select: none;
+      perspective: 1400px;
+    }
+
+    .book-track {
+      display: flex;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .book-page {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 4px;
+      transform-origin: center center;
+    }
 
     .card {
       background: var(--surface);
@@ -534,7 +582,6 @@
     }
 
     .card:hover { transform: translateY(-3px); border-color: var(--red); }
-    .card.hidden { display: none; }
     .card h3 { font-size: 1.08rem; }
     .card p { color: var(--muted); font-size: 0.94rem; flex: 1; }
     .stack { font-size: 0.82rem; color: #fca5a5; }
@@ -681,6 +728,7 @@
       .quick-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .contrib-grid { grid-template-columns: repeat(20, 1fr); }
       .cert-slide { grid-template-columns: 1fr; }
+      .book-page { grid-template-columns: 1fr; }
       .bottom-dock {
         display: flex;
         position: fixed;
@@ -739,7 +787,6 @@
              data-en="I work on Python, machine learning, and deep neural networks. I also teach Mathematics and Azerbaijani language as a private tutor."
              data-ru="Работаю с Python, машинным обучением и глубокими нейросетями. Также преподаю математику и азербайджанский язык как репетитор.">
            Azerbaycan Dovlet Neft ve Senaye Universitetinin telebesiyem.Computer Science uzre tehsil aliram. Python, maşın öyrənməsi və dərin neyron şəbəkələr üzərində işləyirəm.Her kecen gun ozumu daha cox tekmillesdirirem.Real heyatda zarafatcil olmag uzere ozume reqib tanimiram.Ozum haqda olan bilgilerimi ve cv mi sizle bolusurem.
-           
           </p>
           <div class="status-line">
             <span class="status-dot" aria-hidden="true"></span>
@@ -770,8 +817,8 @@
           <span class="metric-label" data-az="layihə" data-en="projects" data-ru="проектов">layihə</span>
         </a>
         <a class="metric-item" href="#certificates">
-          <span class="metric-num" id="certCountNum">1</span>
-          <span class="metric-label" data-az="sertifikat" data-en="certificate" data-ru="сертификат">sertifikat</span>
+          <span class="metric-num" id="certCountNum">2</span>
+          <span class="metric-label" data-az="sertifikat" data-en="certificates" data-ru="сертификата">sertifikat</span>
         </a>
         <a class="metric-item" href="#journey">
           <span class="metric-num">1</span>
@@ -804,7 +851,7 @@
       <h2 data-az="Sertifikatlar" data-en="Certificates" data-ru="Сертификаты">Sertifikatlar</h2>
       <div class="cert-shell">
         <div class="cert-top-bar">
-          <span class="cert-counter" id="certCounter">1 / 1</span>
+          <span class="cert-counter" id="certCounter">1 / 2</span>
           <div class="cert-controls">
             <button class="cert-nav-btn" type="button" id="certPrev" aria-label="Əvvəlki sertifikat">‹</button>
             <button class="cert-nav-btn" type="button" id="certNext" aria-label="Növbəti sertifikat">›</button>
@@ -902,7 +949,24 @@
         <span id="syncStatus">GitHub sinxronlaşdırılır...</span>
       </div>
 
-      <div class="grid" id="repoGrid">
+      <div class="book-shell">
+        <div class="book-top-bar">
+          <span class="book-page-indicator" id="bookPageIndicator">Səhifə 1 / 1</span>
+          <div class="cert-controls">
+            <button class="cert-nav-btn" type="button" id="bookPrev" aria-label="Əvvəlki səhifə">‹</button>
+            <button class="cert-nav-btn" type="button" id="bookNext" aria-label="Növbəti səhifə">›</button>
+          </div>
+        </div>
+
+        <div class="book-viewport" id="bookViewport">
+          <div class="book-track" id="bookTrack"></div>
+        </div>
+
+        <div class="cert-dots" id="bookDots" aria-label="Project book pages"></div>
+      </div>
+
+      <!-- Gizli ehtiyat siyahı (GitHub sinxronizasiyası bu mənbəni oxuyur) -->
+      <div id="repoSource" style="display:none;">
         <article class="card" data-category="ai">
           <h3>05-mnist-digit-classification-cnn</h3>
           <p data-az="Əlyazma rəqəmlərinin CNN arxitekturası ilə tanınması və dəqiqlik analizi." data-en="Handwritten digit recognition using CNN architecture and accuracy evaluation." data-ru="Распознавание рукописных цифр с помощью CNN и анализ точности.">Əlyazma rəqəmlərinin CNN arxitekturası ilə tanınması və dəqiqlik analizi.</p>
@@ -1131,7 +1195,7 @@
 
   <script>
     const GITHUB_USER = "nihatumudlu1-dot";
-    const GITHUB_CACHE_KEY = "nihat_github_cache_v1";
+    const GITHUB_CACHE_KEY = "nihat_github_cache_v2";
     const CERTIFICATES = [
       {
         title: { az: "Elements of AI", en: "Elements of AI", ru: "Elements of AI" },
@@ -1142,6 +1206,25 @@
           ru: "Сертификат по основам искусственного интеллекта, машинного обучения и вероятностного подхода."
         },
         file: "./elementsofai.pdf",
+        previewImage: ""
+      },
+      {
+        title: {
+          az: "Yay Mentorluq Proqramı 2026",
+          en: "Summer Mentorship Program 2026",
+          ru: "Летняя программа менторства 2026"
+        },
+        issuer: {
+          az: "Zirvə Gənclərin İnkişaf Platforması",
+          en: "Zirvə Youth Development Platform",
+          ru: "Платформа развития молодёжи Zirvə"
+        },
+        desc: {
+          az: "Yay Mentorluq Proqramı 2026 çərçivəsində fəal iştirak, şəxsi və peşəkar inkişaf, öyrənmə və təcrübə mübadiləsinə görə sertifikat.",
+          en: "Certificate for active participation, personal and professional growth, learning, and experience exchange in Summer Mentorship Program 2026.",
+          ru: "Сертификат за активное участие, личностный и профессиональный рост и обмен опытом в программе менторства 2026."
+        },
+        file: "./Gold and Navy Modern Graduation Certificate_20260903_135800_0000.pdf",
         previewImage: ""
       }
     ];
@@ -1156,13 +1239,15 @@
     let certIndex = 0;
 
     function getLang() { return document.documentElement.lang || "az"; }
+    function safeFileUrl(path) { return encodeURI(path); }
 
     function openCertModal(cert) {
       const lang = getLang();
       certModalTitle.textContent = cert.title[lang] || cert.title.az;
+      const src = cert.previewImage ? safeFileUrl(cert.previewImage) : safeFileUrl(cert.file);
       certModalBody.innerHTML = cert.previewImage
-        ? `<img src="${cert.previewImage}" alt="${cert.title.az}" />`
-        : `<iframe src="${cert.file}" title="${cert.title.az}"></iframe>`;
+        ? `<img src="${src}" alt="${cert.title.az}" />`
+        : `<iframe src="${src}" title="${cert.title.az}"></iframe>`;
       certModal.classList.add("open");
     }
 
@@ -1172,7 +1257,7 @@
 
       certTrack.innerHTML = CERTIFICATES.map((cert, idx) => {
         const previewHtml = cert.previewImage
-          ? `<img src="${cert.previewImage}" alt="${cert.title.az}" />`
+          ? `<img src="${safeFileUrl(cert.previewImage)}" alt="${cert.title.az}" />`
           : `<div class="cert-doc-placeholder"><span class="cert-doc-icon">📄</span><span class="cert-doc-label">PDF Sertifikat</span></div>`;
         const openLabel = lang === "en" ? "Open full view" : lang === "ru" ? "Открыть" : "Tam aç";
         const downloadLabel = lang === "en" ? "Download" : lang === "ru" ? "Скачать" : "Yüklə";
@@ -1190,7 +1275,7 @@
               <p>${cert.desc[lang] || cert.desc.az}</p>
               <div class="cert-actions">
                 <button class="btn primary" type="button" data-open-cert="${idx}">${openLabel}</button>
-                <a class="btn" href="${cert.file}" download>${downloadLabel}</a>
+                <a class="btn" href="${safeFileUrl(cert.file)}" download>${downloadLabel}</a>
               </div>
             </div>
           </div>
@@ -1223,11 +1308,11 @@
     document.getElementById("certModalClose").addEventListener("click", () => certModal.classList.remove("open"));
     certModal.addEventListener("click", (e) => { if (e.target === certModal) certModal.classList.remove("open"); });
 
-    let touchStartX = 0;
+    let certTouchX = 0;
     const certViewport = document.getElementById("certViewport");
-    certViewport.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    certViewport.addEventListener("touchstart", (e) => { certTouchX = e.changedTouches[0].clientX; }, { passive: true });
     certViewport.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].clientX - touchStartX;
+      const diff = e.changedTouches[0].clientX - certTouchX;
       if (Math.abs(diff) > 45) goToCert(diff < 0 ? certIndex + 1 : certIndex - 1);
     }, { passive: true });
 
@@ -1241,6 +1326,71 @@
         contribGrid.appendChild(cell);
       }
     }
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const repoSource = document.getElementById("repoSource");
+    const bookTrack = document.getElementById("bookTrack");
+    const bookDots = document.getElementById("bookDots");
+    const bookPageIndicator = document.getElementById("bookPageIndicator");
+    const syncStatus = document.getElementById("syncStatus");
+    const repoCountNum = document.getElementById("repoCountNum");
+    const liveLangBars = document.getElementById("liveLangBars");
+    let bookPageIndex = 0;
+
+    function getCardsPerPage() {
+      return window.innerWidth <= 720 ? 1 : 2;
+    }
+
+    function renderBookPages() {
+      const activeFilter = document.querySelector(".filter-btn.active")?.getAttribute("data-filter") || "all";
+      const allCards = Array.from(repoSource.querySelectorAll(".card"));
+      const visibleCards = allCards.filter((card) => activeFilter === "all" || card.getAttribute("data-category") === activeFilter);
+      const perPage = getCardsPerPage();
+      const totalPages = Math.max(1, Math.ceil(visibleCards.length / perPage));
+
+      if (bookPageIndex >= totalPages) bookPageIndex = 0;
+
+      const pages = [];
+      for (let i = 0; i < totalPages; i++) {
+        const slice = visibleCards.slice(i * perPage, i * perPage + perPage);
+        const cardsHtml = slice.map((c) => c.outerHTML).join("");
+        pages.push(`<div class="book-page">${cardsHtml}</div>`);
+      }
+      bookTrack.innerHTML = pages.join("");
+
+      bookDots.innerHTML = Array.from({ length: totalPages }, (_, i) =>
+        `<button class="cert-dot ${i === bookPageIndex ? "active" : ""}" type="button" data-book-dot="${i}" aria-label="Səhifə ${i + 1}"></button>`
+      ).join("");
+
+      bookDots.querySelectorAll("[data-book-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => goToBookPage(Number(dot.getAttribute("data-book-dot"))));
+      });
+
+      goToBookPage(bookPageIndex);
+    }
+
+    function goToBookPage(idx) {
+      const totalPages = Math.max(1, bookTrack.children.length);
+      bookPageIndex = ((idx % totalPages) + totalPages) % totalPages;
+      bookTrack.style.transform = `translateX(-${bookPageIndex * 100}%)`;
+      const lang = getLang();
+      const label = lang === "en" ? "Page" : lang === "ru" ? "Стр." : "Səhifə";
+      bookPageIndicator.textContent = `${label} ${bookPageIndex + 1} / ${totalPages}`;
+      bookDots.querySelectorAll(".cert-dot").forEach((dot, i) => dot.classList.toggle("active", i === bookPageIndex));
+    }
+
+    document.getElementById("bookPrev").addEventListener("click", () => goToBookPage(bookPageIndex - 1));
+    document.getElementById("bookNext").addEventListener("click", () => goToBookPage(bookPageIndex + 1));
+
+    let bookTouchX = 0;
+    const bookViewport = document.getElementById("bookViewport");
+    bookViewport.addEventListener("touchstart", (e) => { bookTouchX = e.changedTouches[0].clientX; }, { passive: true });
+    bookViewport.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - bookTouchX;
+      if (Math.abs(diff) > 45) goToBookPage(diff < 0 ? bookPageIndex + 1 : bookPageIndex - 1);
+    }, { passive: true });
+
+    window.addEventListener("resize", renderBookPages);
 
     const langBtns = document.querySelectorAll(".lang-btn");
     const supportedLangs = ["az", "en", "ru"];
@@ -1259,6 +1409,7 @@
         el.placeholder = el.getAttribute("data-placeholder-" + targetLang);
       });
       renderCertificates();
+      renderBookPages();
     }
 
     function detectInitialLanguage() {
@@ -1304,25 +1455,12 @@
       });
     });
 
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const repoGrid = document.getElementById("repoGrid");
-    const syncStatus = document.getElementById("syncStatus");
-    const repoCountNum = document.getElementById("repoCountNum");
-    const liveLangBars = document.getElementById("liveLangBars");
-
-    function applyFilter() {
-      const filter = document.querySelector(".filter-btn.active")?.getAttribute("data-filter") || "all";
-      repoGrid.querySelectorAll(".card").forEach((card) => {
-        const cat = card.getAttribute("data-category");
-        card.classList.toggle("hidden", !(filter === "all" || cat === filter));
-      });
-    }
-
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        applyFilter();
+        bookPageIndex = 0;
+        renderBookPages();
       });
     });
 
@@ -1339,7 +1477,7 @@
       if (repoCountNum) repoCountNum.textContent = `${repos.length}+`;
 
       const existingNames = new Set(
-        Array.from(repoGrid.querySelectorAll(".card h3")).map((h) => h.textContent.trim().toLowerCase())
+        Array.from(repoSource.querySelectorAll(".card h3")).map((h) => h.textContent.trim().toLowerCase())
       );
 
       const lang = getLang();
@@ -1360,9 +1498,9 @@
           <div class="stack">${stack}</div>
           <a href="${repo.html_url}" target="_blank" rel="noopener">${cta}</a>
         `;
-        repoGrid.prepend(article);
+        repoSource.prepend(article);
       });
-      applyFilter();
+      renderBookPages();
 
       const entries = Object.entries(byteMap || {}).sort((a, b) => b[1] - a[1]);
       const total = entries.reduce((s, [, v]) => s + v, 0);
