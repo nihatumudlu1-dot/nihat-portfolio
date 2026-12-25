@@ -123,7 +123,7 @@
     }
 
     .hero {
-      padding: 64px 0 36px;
+      padding: 54px 0 28px;
     }
 
     .hero-top {
@@ -161,21 +161,124 @@
       border: 1px solid var(--border);
       color: #fca5a5;
       font-size: 0.85rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       font-size: clamp(2.1rem, 5vw, 3.2rem);
       line-height: 1.12;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .lead {
       max-width: 680px;
       color: var(--muted);
-      font-size: 1.04rem;
-      margin-bottom: 22px;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
     }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: #e4e4e7;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+    }
+
+    /* Dostundakı kimi rəqəmli 3x2 göstərici paneli */
+    .quick-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 18px;
+      margin: 22px 0 18px;
+      padding: 18px 20px;
+      background: rgba(20, 20, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .metric-item {
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+      transition: transform 0.16s ease;
+    }
+
+    .metric-item:hover {
+      transform: translateY(-1px);
+    }
+
+    .metric-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* GitHub nöqtəli fəallıq qrafiki */
+    .contrib-box {
+      margin: 14px 0 22px;
+      padding: 16px 18px;
+      background: rgba(16, 16, 20, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+    }
+
+    .contrib-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: #e4e4e7;
+    }
+
+    .contrib-head a {
+      color: #fca5a5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .contrib-head a:hover { text-decoration: underline; }
+
+    .contrib-grid {
+      display: grid;
+      grid-template-columns: repeat(32, 1fr);
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .contrib-cell {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contrib-cell.l1 { background: rgba(239, 68, 68, 0.28); }
+    .contrib-cell.l2 { background: rgba(239, 68, 68, 0.55); }
+    .contrib-cell.l3 { background: rgba(239, 68, 68, 0.82); }
+    .contrib-cell.l4 { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.55); }
 
     .btns {
       display: flex;
@@ -226,32 +329,6 @@
       font-size: 0.88rem;
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.12);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .stat {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      backdrop-filter: blur(8px);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.15rem;
-      color: #fca5a5;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 0.88rem;
     }
 
     section { padding: 34px 0; }
@@ -531,10 +608,15 @@
       align-items: center;
     }
 
+    /* Mobil üçün alt naviqasiya paneli */
+    .bottom-dock {
+      display: none;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 26px;
+      bottom: 84px;
       transform: translateX(-50%) translateY(16px);
       background: rgba(20, 20, 24, 0.96);
       border: 1px solid var(--red);
@@ -546,7 +628,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
+      z-index: 60;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
@@ -610,6 +692,49 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+
+    @media (max-width: 720px) {
+      body { padding-bottom: 72px; }
+      .quick-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .contrib-grid {
+        grid-template-columns: repeat(20, 1fr);
+      }
+      .bottom-dock {
+        display: flex;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        background: rgba(14, 14, 18, 0.94);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 8px 6px;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 45;
+      }
+      .bottom-dock a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 6px 8px;
+        border-radius: 10px;
+        position: relative;
+      }
+      .bottom-dock a.active,
+      .bottom-dock a:hover {
+        color: #fff;
+        background: rgba(239, 68, 68, 0.16);
+      }
+      #backToTop {
+        bottom: 78px;
+        right: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -631,7 +756,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="overview">
     <section class="hero reveal">
       <div class="hero-top">
         <div class="avatar-wrap">
@@ -651,37 +776,82 @@
             Eyni zamanda Riyaziyyat və Azərbaycan dili üzrə repetitor kimi şagirdlərə
             hazırlıq keçirəm.
           </p>
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-az="Yeni əməkdaşlıqlara açıq" data-en="Open to collaborations" data-ru="Открыт к сотрудничеству">Yeni əməkdaşlıqlara açıq</span>
+          </div>
           <div class="btns">
-            <a class="btn primary" href="#projects" data-az="Layihələrə bax" data-en="View Projects" data-ru="Смотреть проекты">Layihələrə bax</a>
-            <a class="btn whatsapp" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20sizinl%C9%99%20%C9%99laq%C9%99%20saxlamaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener" data-az="WhatsApp-a yaz" data-en="Message on WhatsApp" data-ru="Написать в WhatsApp">WhatsApp-a yaz</a>
-            <a class="btn" href="./cv.pdf" download data-az="CV-ni yüklə (PDF)" data-en="Download CV (PDF)" data-ru="Скачать CV (PDF)">CV-ni yüklə (PDF)</a>
+            <a class="btn primary" href="#contact" data-az="Əlaqə saxla" data-en="Contact Me" data-ru="Связаться">Əlaqə saxla</a>
+            <a class="btn whatsapp" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20sizinl%C9%99%20%C9%99laq%C9%99%20saxlamaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="./cv.pdf" download data-az="CV (PDF)" data-en="CV (PDF)" data-ru="CV (PDF)">CV (PDF)</a>
           </div>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat">
-          <strong data-az="Müəllim / Repetitor" data-en="Private Tutor" data-ru="Репетитор">Müəllim / Repetitor</strong>
-          <span data-az="Riyaziyyat və Azərbaycan dili hazırlığı" data-en="Mathematics & Azerbaijani language tutoring" data-ru="Подготовка по математике и азерб. языку">Riyaziyyat və Azərbaycan dili hazırlığı</span>
+      <!-- Rəqəmli qısa göstəricilər bloku -->
+      <div class="quick-metrics">
+        <a class="metric-item" href="#projects">
+          <span class="metric-num">5+</span>
+          <span class="metric-label" data-az="layihə" data-en="projects" data-ru="проектов">layihə</span>
+        </a>
+        <a class="metric-item" href="#journey">
+          <span class="metric-num">4</span>
+          <span class="metric-label" data-az="təcrübə" data-en="experiences" data-ru="опыт">təcrübə</span>
+        </a>
+        <a class="metric-item" href="#journey">
+          <span class="metric-num">1</span>
+          <span class="metric-label" data-az="mentorluq" data-en="mentorship" data-ru="менторство">mentorluq</span>
+        </a>
+        <a class="metric-item" href="#journey">
+          <span class="metric-num">1-ci</span>
+          <span class="metric-label" data-az="şahmat dərəcəsi" data-en="chess category" data-ru="разряд шахмат">şahmat dərəcəsi</span>
+        </a>
+        <a class="metric-item" href="#languages">
+          <span class="metric-num">3</span>
+          <span class="metric-label" data-az="dil" data-en="languages" data-ru="языка">dil</span>
+        </a>
+        <a class="metric-item" href="#skills">
+          <span class="metric-num">10+</span>
+          <span class="metric-label" data-az="bacarıq" data-en="skills" data-ru="навыков">bacarıq</span>
+        </a>
+      </div>
+
+      <!-- GitHub nöqtəli fəallıq qrafiki -->
+      <div class="contrib-box">
+        <div class="contrib-head">
+          <span data-az="GitHub fəallığı · 2026" data-en="GitHub Activity · 2026" data-ru="Активность GitHub · 2026">GitHub fəallığı · 2026</span>
+          <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">@nihatumudlu1-dot →</a>
         </div>
-        <div class="stat">
-          <strong data-az="1-ci Dərəcə" data-en="1st Category" data-ru="1-й разряд">1-ci Dərəcə</strong>
-          <span data-az="Şahmat üzrə nailiyyət və turnir təcrübəsi" data-en="Chess achievement and tournament experience" data-ru="Достижения и турнирный опыт по шахматам">Şahmat üzrə nailiyyət və turnir təcrübəsi</span>
-        </div>
-        <div class="stat">
-          <strong data-az="Könüllü" data-en="Volunteer" data-ru="Волонтёр">Könüllü</strong>
-          <span>Global Olimpiada Center (GOC)</span>
-        </div>
-        <div class="stat">
-          <strong data-az="5+ Layihə" data-en="5+ Projects" data-ru="5+ проектов">5+ Layihə</strong>
-          <span data-az="ML, CNN, NLP və interaktiv prototiplər" data-en="ML, CNN, NLP and interactive prototypes" data-ru="ML, CNN, NLP и интерактивные прототипы">ML, CNN, NLP və interaktiv prototiplər</span>
-        </div>
+        <div class="contrib-grid" id="contribGrid" aria-label="GitHub contribution visual"></div>
       </div>
     </section>
 
     <section id="journey" class="reveal">
       <h2 data-az="Yol, Təcrübə və Uğurlar" data-en="Journey, Experience & Achievements" data-ru="Путь, опыт и достижения">Yol, Təcrübə və Uğurlar</h2>
       <div class="timeline">
+        <article class="info-box">
+          <span class="tag" data-az="Mentorluq" data-en="Mentorship" data-ru="Менторство">Mentorluq</span>
+          <h3 data-az="1 Aylıq Mentorluq Proqramı" data-en="1-Month Mentorship Program" data-ru="1-месячная программа менторства">1 Aylıq Mentorluq Proqramı</h3>
+          <p data-az="1 aylıq mentorluq proqramını uğurla başa vuraraq praktiki istiqamət, özünütəşkil və real tapşırıqlar üzərində işləmə təcrübəsi qazanmışam."
+             data-en="Successfully completed a 1-month mentorship program, gaining practical guidance, self-management, and hands-on task experience."
+             data-ru="Успешно завершил 1-месячную программу менторства, получив практическое направление и опыт работы над реальными задачами.">
+            1 aylıq mentorluq proqramını uğurla başa vuraraq praktiki istiqamət,
+            özünütəşkil və real tapşırıqlar üzərində işləmə təcrübəsi qazanmışam.
+          </p>
+        </article>
+
+        <article class="info-box">
+          <span class="tag" data-az="Təlim & İnkişaf" data-en="Training & Growth" data-ru="Тренинги и развитие">Təlim &amp; İnkişaf</span>
+          <h3 data-az="Tiens Şirkətinin Təlimləri" data-en="Tiens Company Trainings" data-ru="Тренинги компании Tiens">Tiens Şirkətinin Təlimləri</h3>
+          <p data-az="Tiens şirkətinin təşkil etdiyi təlimlərdə iştirak edərək ünsiyyət, təqdimat bacarıqları və komanda mühitində iş vərdişlərini inkişaf etdirmişəm."
+             data-en="Attended training sessions organized by Tiens, strengthening communication, presentation skills, and teamwork habits."
+             data-ru="Участвовал в тренингах компании Tiens, развив навыки коммуникации, презентации и работы в команде.">
+            Tiens şirkətinin təşkil etdiyi təlimlərdə iştirak edərək ünsiyyət,
+            təqdimat bacarıqları və komanda mühitində iş vərdişlərini inkişaf etdirmişəm.
+          </p>
+        </article>
+
         <article class="info-box">
           <span class="tag" data-az="Tədris & Repetitorluq" data-en="Teaching & Tutoring" data-ru="Преподавание">Tədris &amp; Repetitorluq</span>
           <h3 data-az="Riyaziyyat və Azərbaycan dili müəllimi" data-en="Mathematics & Azerbaijani Tutor" data-ru="Репетитор по математике и азерб. языку">Riyaziyyat və Azərbaycan dili müəllimi</h3>
@@ -931,6 +1101,15 @@
     </section>
   </main>
 
+  <!-- Mobil alt naviqasiya paneli -->
+  <nav class="bottom-dock" aria-label="Mobile quick navigation">
+    <a href="#overview" class="active" data-az="Ümumi" data-en="Home" data-ru="Главная">Ümumi</a>
+    <a href="#journey" data-az="Təcrübə" data-en="Journey" data-ru="Опыт">Təcrübə</a>
+    <a href="#projects" data-az="Layihələr" data-en="Projects" data-ru="Проекты">Layihələr</a>
+    <a href="#languages" data-az="Dillər" data-en="Languages" data-ru="Языки">Dillər</a>
+    <a href="#contact" data-az="Əlaqə" data-en="Contact" data-ru="Контакт">Əlaqə</a>
+  </nav>
+
   <div id="copyToast" class="toast" role="status" aria-live="polite">Kopyalandı</div>
   <button id="backToTop" type="button" aria-label="Yuxarı qayıt">↑</button>
 
@@ -942,6 +1121,18 @@
   </footer>
 
   <script>
+    // GitHub fəallıq nöqtə qrafiki (dekorativ + sabit qırmızı-qara ton)
+    const contribGrid = document.getElementById("contribGrid");
+    if (contribGrid) {
+      const levels = [0, 0, 1, 0, 2, 1, 0, 0, 1, 2, 3, 1, 0, 0, 1, 4, 2, 0, 1, 0, 2, 3, 1, 0];
+      for (let i = 0; i < 160; i++) {
+        const cell = document.createElement("span");
+        const lv = levels[(i * 7 + (i % 5)) % levels.length];
+        cell.className = "contrib-cell" + (lv > 0 ? " l" + lv : "");
+        contribGrid.appendChild(cell);
+      }
+    }
+
     const langBtns = document.querySelectorAll(".lang-btn");
     const supportedLangs = ["az", "en", "ru"];
     const toastMessages = {
