@@ -541,71 +541,6 @@
     .card a { color: #f87171; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
     .card a:hover { text-decoration: underline; }
 
-    /* Seçilmiş layihələr + səhifə kimi çevrilən qalan GitHub layihələri */
-    .repo-pager-shell {
-      margin-top: 22px;
-      background: rgba(16, 16, 20, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 18px;
-      backdrop-filter: blur(10px);
-    }
-
-    .repo-pager-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .repo-pager-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #f4f4f5;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .repo-pager-title span {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid var(--border);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .repo-pager-viewport {
-      overflow: hidden;
-      border-radius: 14px;
-      touch-action: pan-y;
-      user-select: none;
-    }
-
-    .repo-pager-track {
-      display: flex;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .repo-page {
-      min-width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      padding: 2px;
-    }
-
-    .repo-pager-empty {
-      color: var(--muted);
-      font-size: 0.92rem;
-      padding: 16px 8px;
-      text-align: center;
-    }
-
     .github-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .github-stats img { width: 100%; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
 
@@ -704,7 +639,7 @@
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 600;
-      opacity: 1;
+      opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 60;
@@ -968,7 +903,6 @@
         <span id="syncStatus">GitHub sinxronlaşdırılır...</span>
       </div>
 
-      <!-- Yuxarıda sabit seçilmiş 4 əsas layihə -->
       <div class="grid" id="repoGrid">
         <article class="card" data-category="ai">
           <h3>05-mnist-digit-classification-cnn</h3>
@@ -991,39 +925,19 @@
           <a href="https://github.com/nihatumudlu1-dot/03-spam-detector-ai" target="_blank" rel="noopener" data-az="Repoya aç →" data-en="Open Repo →" data-ru="Открыть репо →">Repoya aç →</a>
         </article>
 
+        <article class="card" data-category="ai">
+          <h3>first-ml-project</h3>
+          <p data-az="Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə." data-en="Foundational ML pipeline covering data cleaning, training, and evaluation." data-ru="Базовый ML-проект: очистка данных, обучение и оценка модели.">Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə.</p>
+          <div class="stack">NumPy · Pandas · Scikit-Learn</div>
+          <a href="https://github.com/nihatumudlu1-dot/first-ml-project" target="_blank" rel="noopener" data-az="Repoya aç →" data-en="Open Repo →" data-ru="Открыть репо →">Repoya aç →</a>
+        </article>
+
         <article class="card" data-category="game">
           <h3>space_dodge.py & 3D Səhnələr</h3>
           <p data-az="2D arkada oyunu və 3D labirint / şəhər səhnəsi prototipləri." data-en="2D arcade game and 3D maze / city street scene prototypes." data-ru="2D-аркада и прототипы 3D-лабиринта / городской сцены.">2D arkada oyunu və 3D labirint / şəhər səhnəsi prototipləri.</p>
           <div class="stack">pygame-ce · ursina</div>
           <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener" data-az="GitHub-da bax →" data-en="View on GitHub →" data-ru="Смотреть на GitHub →">GitHub-da bax →</a>
         </article>
-      </div>
-
-      <!-- Altda səhifə-səhifə çevrilən qalan bütün GitHub layihələri -->
-      <div class="repo-pager-shell" id="repoPagerShell">
-        <div class="repo-pager-head">
-          <div class="repo-pager-title">
-            <strong data-az="Digər Layihələr" data-en="More Projects" data-ru="Другие проекты">Digər Layihələr</strong>
-            <span id="repoPageCounter">1 / 1</span>
-          </div>
-          <div class="cert-controls">
-            <button class="cert-nav-btn" type="button" id="repoPrev" aria-label="Əvvəlki səhifə">‹</button>
-            <button class="cert-nav-btn" type="button" id="repoNext" aria-label="Növbəti səhifə">›</button>
-          </div>
-        </div>
-        <div class="repo-pager-viewport" id="repoPagerViewport">
-          <div class="repo-pager-track" id="repoPagerTrack">
-            <div class="repo-page">
-              <article class="card" data-category="ai">
-                <h3>first-ml-project</h3>
-                <p data-az="Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə." data-en="Foundational ML pipeline covering data cleaning, training, and evaluation." data-ru="Базовый ML-проект: очистка данных, обучение и оценка модели.">Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə.</p>
-                <div class="stack">NumPy · Pandas · Scikit-Learn</div>
-                <a href="https://github.com/nihatumudlu1-dot/first-ml-project" target="_blank" rel="noopener" data-az="Repoya aç →" data-en="Open Repo →" data-ru="Открыть репо →">Repoya aç →</a>
-              </article>
-            </div>
-          </div>
-        </div>
-        <div class="cert-dots" id="repoPagerDots" aria-label="Project pages"></div>
       </div>
     </section>
 
@@ -1219,8 +1133,6 @@
   <script>
     const GITHUB_USER = "nihatumudlu1-dot";
     const GITHUB_CACHE_KEY = "nihat_github_cache_v1";
-    const REPOS_PER_PAGE = 3;
-
     const CERTIFICATES = [
       {
         title: { az: "Elements of AI", en: "Elements of AI", ru: "Elements of AI" },
@@ -1231,7 +1143,7 @@
           ru: "Сертификат по основам искусственного интеллекта, машинного обучения и вероятностного подхода."
         },
         file: "./elementsofai.pdf",
-        previewImage: "./cert-ai.jpg"
+        previewImage: ""
       }
     ];
 
@@ -1250,7 +1162,7 @@
       const lang = getLang();
       certModalTitle.textContent = cert.title[lang] || cert.title.az;
       certModalBody.innerHTML = cert.previewImage
-        ? `<img src="${cert.previewImage}" alt="${cert.title.az}" onerror="this.outerHTML='<iframe src=\\'${cert.file}\\' title=\\'${cert.title.az}\\'></iframe>'" />`
+        ? `<img src="${cert.previewImage}" alt="${cert.title.az}" />`
         : `<iframe src="${cert.file}" title="${cert.title.az}"></iframe>`;
       certModal.classList.add("open");
     }
@@ -1261,7 +1173,7 @@
 
       certTrack.innerHTML = CERTIFICATES.map((cert, idx) => {
         const previewHtml = cert.previewImage
-          ? `<img src="${cert.previewImage}" alt="${cert.title.az}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div class="cert-doc-placeholder" style="display:none;"><span class="cert-doc-icon">📄</span><span class="cert-doc-label">PDF Sertifikat</span></div>`
+          ? `<img src="${cert.previewImage}" alt="${cert.title.az}" />`
           : `<div class="cert-doc-placeholder"><span class="cert-doc-icon">📄</span><span class="cert-doc-label">PDF Sertifikat</span></div>`;
         const openLabel = lang === "en" ? "Open full view" : lang === "ru" ? "Открыть" : "Tam aç";
         const downloadLabel = lang === "en" ? "Download" : lang === "ru" ? "Скачать" : "Yüklə";
@@ -1348,7 +1260,6 @@
         el.placeholder = el.getAttribute("data-placeholder-" + targetLang);
       });
       renderCertificates();
-      if (typeof renderPagedRepos === "function") renderPagedRepos();
     }
 
     function detectInitialLanguage() {
@@ -1400,45 +1311,18 @@
     const repoCountNum = document.getElementById("repoCountNum");
     const liveLangBars = document.getElementById("liveLangBars");
 
-    const repoPagerShell = document.getElementById("repoPagerShell");
-    const repoPagerTrack = document.getElementById("repoPagerTrack");
-    const repoPagerDots = document.getElementById("repoPagerDots");
-    const repoPageCounter = document.getElementById("repoPageCounter");
-    const repoPagerViewport = document.getElementById("repoPagerViewport");
-
-    let repoPageIndex = 0;
-    let totalRepoPages = 1;
-    let allExtraRepos = [
-      {
-        name: "first-ml-project",
-        description: "Verilənlərin təmizlənməsi, model təlimi və qiymətləndirmə üzrə baza layihə.",
-        language: "NumPy · Pandas · Scikit-Learn",
-        pushed_at: "",
-        html_url: "https://github.com/nihatumudlu1-dot/first-ml-project",
-        category: "ai"
-      }
-    ];
-
-    function getPinnedNames() {
-      return new Set(
-        Array.from(repoGrid.querySelectorAll(".card h3")).map((h) => h.textContent.trim().toLowerCase())
-      );
-    }
-
     function applyFilter() {
       const filter = document.querySelector(".filter-btn.active")?.getAttribute("data-filter") || "all";
       repoGrid.querySelectorAll(".card").forEach((card) => {
         const cat = card.getAttribute("data-category");
         card.classList.toggle("hidden", !(filter === "all" || cat === filter));
       });
-      renderPagedRepos();
     }
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        repoPageIndex = 0;
         applyFilter();
       });
     });
@@ -1451,106 +1335,35 @@
       return "ai";
     }
 
-    function goToRepoPage(idx) {
-      repoPageIndex = ((idx % totalRepoPages) + totalRepoPages) % totalRepoPages;
-      if (repoPagerTrack) repoPagerTrack.style.transform = `translateX(-${repoPageIndex * 100}%)`;
-      if (repoPageCounter) repoPageCounter.textContent = `${repoPageIndex + 1} / ${totalRepoPages}`;
-      if (repoPagerDots) {
-        repoPagerDots.querySelectorAll(".cert-dot").forEach((dot, i) => dot.classList.toggle("active", i === repoPageIndex));
-      }
-    }
-
-    function renderPagedRepos() {
-      if (!repoPagerTrack || !repoPagerDots || !repoPageCounter) return;
-      const filter = document.querySelector(".filter-btn.active")?.getAttribute("data-filter") || "all";
-      const lang = getLang();
-      const cta = lang === "en" ? "Open Repo →" : lang === "ru" ? "Открыть репо →" : "Repoya aç →";
-
-      const filtered = allExtraRepos.filter((r) => filter === "all" || (r.category || classifyRepo(r)) === filter);
-
-      if (!filtered.length) {
-        totalRepoPages = 1;
-        repoPageIndex = 0;
-        const emptyText = lang === "en"
-          ? "No additional repositories in this category."
-          : lang === "ru"
-            ? "В этой категории больше нет репозиториев."
-            : "Bu kateqoriyada əlavə layihə yoxdur.";
-        repoPagerTrack.innerHTML = `<div class="repo-page"><div class="repo-pager-empty">${emptyText}</div></div>`;
-        repoPagerDots.innerHTML = "";
-        repoPageCounter.textContent = "0 / 0";
-        return;
-      }
-
-      const pages = [];
-      for (let i = 0; i < filtered.length; i += REPOS_PER_PAGE) {
-        pages.push(filtered.slice(i, i + REPOS_PER_PAGE));
-      }
-      totalRepoPages = pages.length;
-      if (repoPageIndex >= totalRepoPages) repoPageIndex = 0;
-
-      repoPagerTrack.innerHTML = pages.map((page) => `
-        <div class="repo-page">
-          ${page.map((repo) => {
-            const updated = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString() : "";
-            const stack = [repo.language, updated].filter(Boolean).join(" · ") || "GitHub";
-            return `
-              <article class="card" data-category="${repo.category || classifyRepo(repo)}">
-                <h3>${repo.name}</h3>
-                <p>${repo.description || "GitHub repositoriyası"}</p>
-                <div class="stack">${stack}</div>
-                <a href="${repo.html_url}" target="_blank" rel="noopener">${cta}</a>
-              </article>
-            `;
-          }).join("")}
-        </div>
-      `).join("");
-
-      repoPagerDots.innerHTML = pages.map((_, i) =>
-        `<button class="cert-dot ${i === repoPageIndex ? "active" : ""}" type="button" data-repo-dot="${i}" aria-label="Səhifə ${i + 1}"></button>`
-      ).join("");
-
-      repoPagerDots.querySelectorAll("[data-repo-dot]").forEach((dot) => {
-        dot.addEventListener("click", () => goToRepoPage(Number(dot.getAttribute("data-repo-dot"))));
-      });
-
-      goToRepoPage(repoPageIndex);
-    }
-
-    document.getElementById("repoPrev")?.addEventListener("click", () => goToRepoPage(repoPageIndex - 1));
-    document.getElementById("repoNext")?.addEventListener("click", () => goToRepoPage(repoPageIndex + 1));
-
-    let repoTouchStartX = 0;
-    repoPagerViewport?.addEventListener("touchstart", (e) => { repoTouchStartX = e.changedTouches[0].clientX; }, { passive: true });
-    repoPagerViewport?.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].clientX - repoTouchStartX;
-      if (Math.abs(diff) > 45) goToRepoPage(diff < 0 ? repoPageIndex + 1 : repoPageIndex - 1);
-    }, { passive: true });
-
     function renderSyncedRepos(repos, byteMap) {
       if (!Array.isArray(repos) || !repos.length) return;
       if (repoCountNum) repoCountNum.textContent = `${repos.length}+`;
 
-      const pinned = getPinnedNames();
-      const extraMap = new Map();
+      const existingNames = new Set(
+        Array.from(repoGrid.querySelectorAll(".card h3")).map((h) => h.textContent.trim().toLowerCase())
+      );
 
-      repos.forEach((repo) => {
+      const lang = getLang();
+      const cta = lang === "en" ? "Open Repo →" : lang === "ru" ? "Открыть репо →" : "Repoya aç →";
+
+      repos.slice(0, 12).forEach((repo) => {
         const key = (repo.name || "").toLowerCase();
-        if (!key || pinned.has(key) || extraMap.has(key)) return;
-        extraMap.set(key, {
-          name: repo.name,
-          description: repo.description || "GitHub repositoriyası",
-          language: repo.language || "",
-          pushed_at: repo.pushed_at || "",
-          html_url: repo.html_url,
-          category: classifyRepo(repo)
-        });
+        if (!key || existingNames.has(key)) return;
+        existingNames.add(key);
+        const article = document.createElement("article");
+        article.className = "card";
+        article.setAttribute("data-category", classifyRepo(repo));
+        const updated = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString() : "";
+        const stack = [repo.language, updated].filter(Boolean).join(" · ") || "GitHub";
+        article.innerHTML = `
+          <h3>${repo.name}</h3>
+          <p>${repo.description || "GitHub repositoriyası"}</p>
+          <div class="stack">${stack}</div>
+          <a href="${repo.html_url}" target="_blank" rel="noopener">${cta}</a>
+        `;
+        repoGrid.prepend(article);
       });
-
-      if (extraMap.size > 0) {
-        allExtraRepos = Array.from(extraMap.values());
-      }
-      renderPagedRepos();
+      applyFilter();
 
       const entries = Object.entries(byteMap || {}).sort((a, b) => b[1] - a[1]);
       const total = entries.reduce((s, [, v]) => s + v, 0);
@@ -1602,7 +1415,7 @@
 
         try {
           localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({
-            repos: repos.slice(0, 100),
+            repos: repos.slice(0, 30),
             byteMap,
             savedAt: Date.now()
           }));
@@ -1620,7 +1433,6 @@
       }
     }
 
-    renderPagedRepos();
     syncGitHubPortfolio();
 
     const reveals = document.querySelectorAll(".reveal");
