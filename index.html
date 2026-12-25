@@ -4,18 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Umudlu Nihat — Portfolio</title>
-  <meta name="description" content="Umudlu Nihat — ADNSU AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili müəllimi, GOC könüllüsü və şahmat üzrə 1-ci dərəcə." />
+  <meta name="description" content="Umudlu Nihat — ADNSU AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili müəllimi, GOC könüllüsü və şahmat üzrə 8 il təcrübə." />
+
+  <!-- PWA / Telefon ana ekranı qısayolu teqləri -->
+  <meta name="theme-color" content="#ef4444" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="nihat.ai" />
+  <link rel="apple-touch-icon" href="./profile.jpg" />
+  <link rel="icon" type="image/jpeg" href="./profile.jpg" />
 
   <!-- Paylaşım kartı (WhatsApp, Telegram, LinkedIn) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nihatportfolio.pages.dev/" />
   <meta property="og:title" content="Umudlu Nihat — AI & Data Science | Müəllim" />
-  <meta property="og:description" content="ADNSU (603.25) AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili repetitoru, GOC könüllüsü, şahmat üzrə 1-ci dərəcə." />
+  <meta property="og:description" content="ADNSU (603.25) AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili repetitoru, GOC könüllüsü, şahmat üzrə 8 il təcrübə." />
   <meta property="og:image" content="https://nihatportfolio.pages.dev/profile.jpg" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Umudlu Nihat — AI & Data Science | Müəllim" />
-  <meta name="twitter:description" content="ADNSU AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili repetitoru." />
+  <meta name="twitter:description" content="ADNSU AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili repetitoru, şahmat üzrə 8 il təcrübə." />
   <meta name="twitter:image" content="https://nihatportfolio.pages.dev/profile.jpg" />
 
   <style>
@@ -261,6 +270,9 @@
     .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 11px 18px;
       border-radius: 10px;
       text-decoration: none;
@@ -270,14 +282,86 @@
       background: var(--surface);
       cursor: pointer;
       font-size: 0.94rem;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     .btn:hover { border-color: var(--red); transform: translateY(-2px); }
     .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
     .btn.primary:hover { background: var(--red-dark); }
-    .btn.whatsapp { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
-    .btn.whatsapp:hover { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+    /* Brend rəngli sosial düymələr */
+    .btn.whatsapp {
+      background: rgba(37, 211, 102, 0.16);
+      border-color: rgba(37, 211, 102, 0.50);
+      color: #86efac;
+    }
+    .btn.whatsapp:hover { background: #25d366; border-color: #25d366; color: #052e16; box-shadow: 0 0 18px rgba(37, 211, 102, 0.35); }
+
+    .btn.telegram {
+      background: rgba(38, 165, 228, 0.16);
+      border-color: rgba(38, 165, 228, 0.52);
+      color: #7dd3fc;
+    }
+    .btn.telegram:hover { background: #26a5e4; border-color: #26a5e4; color: #082f49; box-shadow: 0 0 18px rgba(38, 165, 228, 0.35); }
+
+    .btn.github {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #f4f4f5;
+    }
+    .btn.github:hover { background: #ffffff; border-color: #ffffff; color: #09090b; box-shadow: 0 0 18px rgba(255, 255, 255, 0.25); }
+
+    .btn.linkedin {
+      background: rgba(10, 102, 194, 0.18);
+      border-color: rgba(10, 102, 194, 0.55);
+      color: #93c5fd;
+    }
+    .btn.linkedin:hover { background: #0a66c2; border-color: #0a66c2; color: #ffffff; box-shadow: 0 0 18px rgba(10, 102, 194, 0.35); }
+
+    .btn.instagram {
+      background: linear-gradient(135deg, rgba(245, 133, 41, 0.18), rgba(221, 42, 123, 0.20), rgba(129, 52, 175, 0.20));
+      border-color: rgba(221, 42, 123, 0.55);
+      color: #f9a8d4;
+    }
+    .btn.instagram:hover {
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      border-color: #dd2a7b;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(221, 42, 123, 0.35);
+    }
+
+    .btn.tiktok {
+      background: rgba(0, 242, 234, 0.10);
+      border-color: rgba(254, 44, 85, 0.52);
+      color: #f4f4f5;
+    }
+    .btn.tiktok:hover {
+      background: #111116;
+      border-color: #00f2ea;
+      color: #ffffff;
+      box-shadow: -3px 0 12px rgba(0, 242, 234, 0.45), 3px 0 12px rgba(254, 44, 85, 0.45);
+    }
+
+    .btn.duolingo {
+      background: rgba(88, 204, 2, 0.16);
+      border-color: rgba(88, 204, 2, 0.50);
+      color: #bef264;
+    }
+    .btn.duolingo:hover { background: #58cc02; border-color: #58cc02; color: #1a2e05; box-shadow: 0 0 18px rgba(88, 204, 2, 0.35); }
+
+    .btn.email {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn.email:hover { background: #ef4444; border-color: #ef4444; color: #ffffff; }
+
     .btn.copy-btn { padding: 11px 14px; font-size: 0.88rem; color: #fca5a5; background: rgba(239, 68, 68, 0.12); }
 
     section { padding: 34px 0; }
@@ -300,7 +384,6 @@
       color: var(--muted);
     }
 
-    /* Çoxlu sertifikat karuseli */
     .cert-shell {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -625,7 +708,7 @@
     <div class="wrap nav">
       <a class="brand" href="#">nihat<span>.</span>ai</a>
       <nav class="nav-links">
-        <a href="#journey" data-az="Yol & Uğurlar" data-en="Journey" data-ru="Опыт">Yol &amp; Uğurlar</a>
+        <a href="#journey" data-az="Yol & Uğurlar" data-en="Journey" data-ru="Опыт">Yol & Uğurlar</a>
         <a href="#certificates" data-az="Sertifikatlar" data-en="Certificates" data-ru="Сертификаты">Sertifikatlar</a>
         <a href="#projects" data-az="Layihələr" data-en="Projects" data-ru="Проекты">Layihələr</a>
         <a href="#languages" data-az="Dillər" data-en="Languages" data-ru="Языки">Dillər</a>
@@ -650,7 +733,7 @@
           <div class="badge"
                data-az="ADNSU · Qrup 603.25 · AI & Data Science · Müəllim"
                data-en="ADNSU · Group 603.25 · AI & Data Science · Tutor"
-               data-ru="АГУНП · Группа 603.25 · AI & Data Science · Репетитор">ADNSU · Qrup 603.25 · AI &amp; Data Science · Müəllim</div>
+               data-ru="АГУНП · Группа 603.25 · AI & Data Science · Репетитор">ADNSU · Qrup 603.25 · AI & Data Science · Müəllim</div>
           <h1>Umudlu Nihat</h1>
           <p class="lead"
              data-az="Python, maşın öyrənməsi və dərin neyron şəbəkələr üzərində işləyirəm. Eyni zamanda Riyaziyyat və Azərbaycan dili üzrə repetitor kimi şagirdlərə hazırlıq keçirəm."
@@ -666,8 +749,18 @@
           </div>
           <div class="btns">
             <a class="btn primary" href="#contact" data-az="Əlaqə saxla" data-en="Contact Me" data-ru="Связаться">Əlaqə saxla</a>
-            <a class="btn whatsapp" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20sizinl%C9%99%20%C9%99laq%C9%99%20saxlamaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn whatsapp" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20sizinl%C9%99%20%C9%99laq%C9%99%20saxlamaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.26-8.44ZM12.08 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="btn telegram" href="https://t.me/Nikooo" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.31a1.5 1.5 0 0 0-1.63-.24L2.46 10.38c-1.15.47-1.13 2.1.03 2.54l4.53 1.7 1.75 5.45c.33 1.02 1.62 1.33 2.38.57l2.53-2.53 4.86 3.57c.83.61 2.01.16 2.22-.85L23.95 5.05a1.5 1.5 0 0 0-2.01-1.74ZM9.74 14.37l8.9-7.95-7.17 9.19-.27 3.24-1.46-4.48Z"/></svg>
+              <span>Telegram</span>
+            </a>
+            <a class="btn github" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></svg>
+              <span>GitHub</span>
+            </a>
             <a class="btn" href="./cv.pdf" download data-az="CV (PDF)" data-en="CV (PDF)" data-ru="CV (PDF)">CV (PDF)</a>
           </div>
         </div>
@@ -687,8 +780,8 @@
           <span class="metric-label" data-az="mentorluq" data-en="mentorship" data-ru="менторство">mentorluq</span>
         </a>
         <a class="metric-item" href="#journey">
-          <span class="metric-num">1-ci</span>
-          <span class="metric-label" data-az="şahmat dərəcəsi" data-en="chess category" data-ru="разряд шахмат">şahmat dərəcəsi</span>
+          <span class="metric-num">8 il</span>
+          <span class="metric-label" data-az="şahmat təcrübəsi" data-en="chess experience" data-ru="опыт в шахматах">şahmat təcrübəsi</span>
         </a>
         <a class="metric-item" href="#languages">
           <span class="metric-num">3</span>
@@ -741,7 +834,7 @@
         </article>
 
         <article class="info-box">
-          <span class="tag" data-az="Təlim & İnkişaf" data-en="Training & Growth" data-ru="Тренинги и развитие">Təlim &amp; İnkişaf</span>
+          <span class="tag" data-az="Təlim & İnkişaf" data-en="Training & Growth" data-ru="Тренинги и развитие">Təlim & İnkişaf</span>
           <h3 data-az="Tiens Şirkətinin Təlimləri" data-en="Tiens Company Trainings" data-ru="Тренинги компании Tiens">Tiens Şirkətinin Təlimləri</h3>
           <p data-az="Tiens şirkətinin təşkil etdiyi təlimlərdə iştirak edərək ünsiyyət, təqdimat bacarıqları və komanda mühitində iş vərdişlərini inkişaf etdirmişəm."
              data-en="Attended training sessions organized by Tiens, strengthening communication, presentation skills, and teamwork habits."
@@ -752,7 +845,7 @@
         </article>
 
         <article class="info-box">
-          <span class="tag" data-az="Tədris & Repetitorluq" data-en="Teaching & Tutoring" data-ru="Преподавание">Tədris &amp; Repetitorluq</span>
+          <span class="tag" data-az="Tədris & Repetitorluq" data-en="Teaching & Tutoring" data-ru="Преподавание">Tədris & Repetitorluq</span>
           <h3 data-az="Riyaziyyat və Azərbaycan dili müəllimi" data-en="Mathematics & Azerbaijani Tutor" data-ru="Репетитор по математике и азерб. языку">Riyaziyyat və Azərbaycan dili müəllimi</h3>
           <p data-az="Məktəblilər və abituriyentlər üçün Riyaziyyat və Azərbaycan dili fənləri üzrə sistemli, aydın izahlı fərdi və qrup hazırlıqları keçirəm."
              data-en="Providing structured, clear individual and group lessons in Mathematics and Azerbaijani language for school students and exam candidates."
@@ -777,18 +870,18 @@
         </article>
 
         <article class="info-box">
-          <span class="tag" data-az="İdman & Strategiya" data-en="Strategy & Chess" data-ru="Шахматы и стратегия">İdman &amp; Strategiya</span>
-          <h3 data-az="Şahmat — 1-ci Dərəcə" data-en="Chess — 1st Category" data-ru="Шахматы — 1-й разряд">Şahmat — 1-ci Dərəcə</h3>
-          <p data-az="Şahmatda əldə etdiyim 1-ci dərəcə və uğurlu nəticələr mənə soyuqqanlı analiz, planlama və təzyiq altında qərarvermə vərdişi verib."
-             data-en="Achieving 1st category in chess built strong habits in calm analysis, strategic planning, and decision-making under pressure."
-             data-ru="1-й разряд по шахматам развил аналитическое мышление, планирование и принятие решений под давлением.">
-            Şahmatda əldə etdiyim 1-ci dərəcə və uğurlu nəticələr mənə soyuqqanlı analiz,
-            planlama və təzyiq altında qərarvermə vərdişi verib.
+          <span class="tag" data-az="İdman & Strategiya" data-en="Strategy & Chess" data-ru="Шахматы и стратегия">İdman & Strategiya</span>
+          <h3 data-az="Şahmat — 8 İllik Təcrübə" data-en="Chess — 8 Years Experience" data-ru="Шахматы — 8 лет опыта">Şahmat — 8 İllik Təcrübə</h3>
+          <p data-az="Şahmatda 8 illik təcrübəm mənə soyuqqanlı analiz, uzaqgörən planlama və təzyiq altında qərarvermə vərdişi verib."
+             data-en="8 years of chess experience built strong habits in calm analysis, strategic planning, and decision-making under pressure."
+             data-ru="8 лет опыта в шахматах развили аналитическое мышление, планирование и принятие решений под давлением.">
+            Şahmatda 8 illik təcrübəm mənə soyuqqanlı analiz,
+            uzaqgörən planlama və təzyiq altında qərarvermə vərdişi verib.
           </p>
         </article>
 
         <article class="info-box">
-          <span class="tag" data-az="Universitet & İnkişaf" data-en="University & Growth" data-ru="Университет и рост">Universitet &amp; İnkişaf</span>
+          <span class="tag" data-az="Universitet & İnkişaf" data-en="University & Growth" data-ru="Университет и рост">Universitet & İnkişaf</span>
           <h3 data-az="ADNSU Aktivlikləri və Təhsil" data-en="ADNSU Activities & Academics" data-ru="Активность в АГУНП и учёба">ADNSU Aktivlikləri və Təhsil</h3>
           <p data-az="Universitetdaxili aktivliklərdə fəal iştirak edir, təhsil həyatımda isə həm nəzəri bazamı, həm də praktiki nəticələrimi ardıcıl şəkildə gücləndirirəm."
              data-en="Actively participating in university events while steadily strengthening both theoretical knowledge and practical results."
@@ -841,7 +934,7 @@
         </article>
 
         <article class="card" data-category="game">
-          <h3>space_dodge.py &amp; 3D Səhnələr</h3>
+          <h3>space_dodge.py & 3D Səhnələr</h3>
           <p data-az="2D arkada oyunu və 3D labirint / şəhər səhnəsi prototipləri." data-en="2D arcade game and 3D maze / city street scene prototypes." data-ru="2D-аркада и прототипы 3D-лабиринта / городской сцены.">2D arkada oyunu və 3D labirint / şəhər səhnəsi prototipləri.</p>
           <div class="stack">pygame-ce · ursina</div>
           <a href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener" data-az="GitHub-da bax →" data-en="View on GitHub →" data-ru="Смотреть на GitHub →">GitHub-da bax →</a>
@@ -896,15 +989,15 @@
       <h2 data-az="Bacarıqlar və Baza" data-en="Skills & Foundation" data-ru="Навыки и база">Bacarıqlar və Baza</h2>
       <div class="skills-box">
         <div class="skill-group">
-          <strong>AI &amp; Data Science</strong>
+          <strong>AI & Data Science</strong>
           <span>Python, NumPy, Pandas, Scikit-Learn, TensorFlow</span>
         </div>
         <div class="skill-group">
-          <strong data-az="Riyaziyyat & Tədris" data-en="Mathematics & Teaching" data-ru="Математика и преподавание">Riyaziyyat &amp; Tədris</strong>
+          <strong data-az="Riyaziyyat & Tədris" data-en="Mathematics & Teaching" data-ru="Математика и преподавание">Riyaziyyat & Tədris</strong>
           <span data-az="Riyaziyyat və Azərbaycan dili repetitorluğu, Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar" data-en="Math & Azerbaijani tutoring, Complex Analysis, Differential Equations, Numerical Methods" data-ru="Репетиторство по математике и азерб. языку, комплексный анализ, дифф. уравнения">Riyaziyyat və Azərbaycan dili repetitorluğu, Kompleks Analiz, Diferensial Tənliklər, Ədədi Üsullar</span>
         </div>
         <div class="skill-group">
-          <strong data-az="Mühit & Kreativ" data-en="Tools & Creative" data-ru="Среда и креатив">Mühit &amp; Kreativ</strong>
+          <strong data-az="Mühit & Kreativ" data-en="Tools & Creative" data-ru="Среда и креатив">Mühit & Kreativ</strong>
           <span>GitHub, VS Code, PyCharm, Google Colab, pygame-ce, ursina</span>
         </div>
       </div>
@@ -922,16 +1015,16 @@
           </div>
           <div class="topic-chips">
             <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20t%C9%99cr%C3%BCb%C9%99%20%28internship%29%20v%C9%99%20ya%20junior%20pozisiya%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="💼 Təcrübə / Internship" data-en="💼 Internship / Junior" data-ru="💼 Стажировка / Junior">💼 Təcrübə / Internship</a>
-            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20AI%20v%C9%99%20Data%20Science%20layih%C9%99si%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="🤖 AI & Data Science layihəsi" data-en="🤖 AI & Data Science Project" data-ru="🤖 Проект AI & Data Science">🤖 AI &amp; Data Science layihəsi</a>
+            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20AI%20v%C9%99%20Data%20Science%20layih%C9%99si%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="🤖 AI & Data Science layihəsi" data-en="🤖 AI & Data Science Project" data-ru="🤖 Проект AI & Data Science">🤖 AI & Data Science layihəsi</a>
             <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%2C%20hackathon%20komandas%C4%B1%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="🚀 Hackathon komandası" data-en="🚀 Hackathon Team" data-ru="🚀 Команда на хакатон">🚀 Hackathon komandası</a>
-            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%20m%C3%BC%C9%99llim%2C%20Riyaziyyat%20v%C9%99%20Az%C9%99rbaycan%20dili%20haz%C4%B1rl%C4%B1%C4%9F%C4%B1%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="📚 Riyaziyyat & Az. dili hazırlığı" data-en="📚 Math & Azerbaijani Tutoring" data-ru="📚 Репетиторство (Мат. / Азерб.)">📚 Riyaziyyat &amp; Az. dili hazırlığı</a>
+            <a class="topic-chip" href="https://wa.me/994508560205?text=Salam%20Nihat%20m%C3%BC%C9%99llim%2C%20Riyaziyyat%20v%C9%99%20Az%C9%99rbaycan%20dili%20haz%C4%B1rl%C4%B1%C4%9F%C4%B1%20il%C9%99%20ba%C4%9Fl%C4%B1%20yaz%C4%B1ram." target="_blank" rel="noopener" data-az="📚 Riyaziyyat & Az. dili hazırlığı" data-en="📚 Math & Azerbaijani Tutoring" data-ru="📚 Репетиторство (Мат. / Азерб.)">📚 Riyaziyyat & Az. dili hazırlığı</a>
           </div>
         </div>
 
-        <p data-az="Aşağıdakı formu doldura və ya birbaşa WhatsApp / sosial linklərdən yaza bilərsiniz."
-           data-en="Fill out the form below or reach out directly via WhatsApp and social links."
-           data-ru="Заполните форму ниже или напишите напрямую в WhatsApp и соцсетях.">
-          Aşağıdakı formu doldura və ya birbaşa WhatsApp / sosial linklərdən yaza bilərsiniz.
+        <p data-az="Aşağıdakı formu doldura və ya birbaşa WhatsApp / Telegram / sosial linklərdən yaza bilərsiniz."
+           data-en="Fill out the form below or reach out directly via WhatsApp, Telegram, and social links."
+           data-ru="Заполните форму ниже или напишите напрямую в WhatsApp, Telegram и соцсетях.">
+          Aşağıdakı formu doldura və ya birbaşa WhatsApp / Telegram / sosial linklərdən yaza bilərsiniz.
         </p>
 
         <form class="contact-form" action="https://formspree.io/f/maejlroz" method="POST">
@@ -943,31 +1036,66 @@
 
         <div class="social-links">
           <div class="social-group">
-            <a class="btn whatsapp" href="https://wa.me/994508560205" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn whatsapp" href="https://wa.me/994508560205" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.26-8.44ZM12.08 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span>WhatsApp</span>
+            </a>
             <button class="btn copy-btn" type="button" data-copy="+994508560205" aria-label="Copy phone number">📋</button>
           </div>
+
           <div class="social-group">
-            <a class="btn" href="mailto:nihatumudlu1@gmail.com" data-az="Birbaşa e-poçt" data-en="Direct Email" data-ru="Прямой e-mail">Birbaşa e-poçt</a>
+            <a class="btn telegram" href="https://t.me/Nikooo" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.31a1.5 1.5 0 0 0-1.63-.24L2.46 10.38c-1.15.47-1.13 2.1.03 2.54l4.53 1.7 1.75 5.45c.33 1.02 1.62 1.33 2.38.57l2.53-2.53 4.86 3.57c.83.61 2.01.16 2.22-.85L23.95 5.05a1.5 1.5 0 0 0-2.01-1.74ZM9.74 14.37l8.9-7.95-7.17 9.19-.27 3.24-1.46-4.48Z"/></svg>
+              <span>Telegram</span>
+            </a>
+            <button class="btn copy-btn" type="button" data-copy="https://t.me/nihatumudlu" aria-label="Copy Telegram link">📋</button>
+          </div>
+
+          <div class="social-group">
+            <a class="btn email" href="mailto:nihatumudlu1@gmail.com">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-7.4 4.93a1.1 1.1 0 0 1-1.2 0L4 8.24V6l8 5.33L20 6v2.24Z"/></svg>
+              <span data-az="E-poçt" data-en="Email" data-ru="E-mail">E-poçt</span>
+            </a>
             <button class="btn copy-btn" type="button" data-copy="nihatumudlu1@gmail.com" data-az="Kopyala" data-en="Copy" data-ru="Копировать">Kopyala</button>
           </div>
+
           <div class="social-group">
-            <a class="btn" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn github" href="https://github.com/nihatumudlu1-dot" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></svg>
+              <span>GitHub</span>
+            </a>
             <button class="btn copy-btn" type="button" data-copy="https://github.com/nihatumudlu1-dot" aria-label="Copy GitHub link">📋</button>
           </div>
+
           <div class="social-group">
-            <a class="btn" href="https://www.linkedin.com/in/nihat-umudlu-1b4105385/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn linkedin" href="https://www.linkedin.com/in/nihat-umudlu-1b4105385/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
             <button class="btn copy-btn" type="button" data-copy="https://www.linkedin.com/in/nihat-umudlu-1b4105385/" aria-label="Copy LinkedIn link">📋</button>
           </div>
+
           <div class="social-group">
-            <a class="btn" href="https://www.instagram.com/n1ko.y/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn instagram" href="https://www.instagram.com/n1ko.y/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.72 3.72 0 0 1-.9 1.38 3.72 3.72 0 0 1-1.38.9c-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0-2.16C8.74 0 8.33.01 7.05.07 5.77.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.77.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.39 2.12.66.67 1.33 1.08 2.12 1.39.76.3 1.63.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.39 5.88 5.88 0 0 0 1.39-2.12c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.39-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg>
+              <span>Instagram</span>
+            </a>
             <button class="btn copy-btn" type="button" data-copy="https://www.instagram.com/n1ko.y/" aria-label="Copy Instagram link">📋</button>
           </div>
+
           <div class="social-group">
-            <a class="btn" href="https://www.tiktok.com/@n1ko.y" target="_blank" rel="noopener">TikTok</a>
+            <a class="btn tiktok" href="https://www.tiktok.com/@n1ko.y" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.13V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3 15.68 6.34 6.34 0 0 0 9.34 22a6.34 6.34 0 0 0 6.34-6.32V8.76a8.26 8.26 0 0 0 4.83 1.55V6.87a4.85 4.85 0 0 1-.92-.18Z"/></svg>
+              <span>TikTok</span>
+            </a>
             <button class="btn copy-btn" type="button" data-copy="https://www.tiktok.com/@n1ko.y" aria-label="Copy TikTok link">📋</button>
           </div>
+
           <div class="social-group">
-            <a class="btn" href="https://www.duolingo.com/profile/nihatumudlu" target="_blank" rel="noopener">Duolingo</a>
+            <a class="btn duolingo" href="https://www.duolingo.com/profile/nihatumudlu" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.58 1.2 4.9 3.12 6.52L4.2 21.2a.75.75 0 0 0 1.04.86l4.02-1.7c.88.22 1.8.34 2.74.34 5.52 0 10-4.03 10-9.18S17.52 2 12 2Zm-3.2 8.75a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6.4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm.55 4.45c-.9 1.25-2.25 1.8-3.75 1.8s-2.85-.55-3.75-1.8a.75.75 0 0 1 1.22-.88c.61.84 1.48 1.18 2.53 1.18s1.92-.34 2.53-1.18a.75.75 0 1 1 1.22.88Z"/></svg>
+              <span>Duolingo</span>
+            </a>
             <button class="btn copy-btn" type="button" data-copy="https://www.duolingo.com/profile/nihatumudlu" aria-label="Copy Duolingo link">📋</button>
           </div>
         </div>
@@ -1207,7 +1335,6 @@
       return "ai";
     }
 
-    // GitHub-dakı yeni repoları, son yenilənmə tarixini və dil faizlərini mövcud kartların üstünə əlavə edir
     async function syncGitHubPortfolio() {
       try {
         const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
