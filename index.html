@@ -7,7 +7,7 @@
   <meta name="description" content="Umudlu Nihat — ADNSU AI & Data Science tələbəsi, Riyaziyyat və Azərbaycan dili müəllimi, GOC könüllüsü və şahmat üzrə 8 il təcrübə." />
 
   <!-- PWA / Telefon ana ekranı qısayolu teqləri -->
-  <meta name="theme-color" content="#ef4444" />
+  <meta name="theme-color" content="#6366f1" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -29,14 +29,16 @@
 
   <style>
     :root {
-      --bg: #09090b;
-      --surface: rgba(20, 20, 24, 0.88);
-      --surface-2: rgba(28, 22, 24, 0.9);
-      --text: #f4f4f5;
-      --muted: #b4b4bc;
-      --red: #ef4444;
-      --red-dark: #b91c1c;
-      --border: rgba(239, 68, 68, 0.30);
+      --bg: #0b0f19;
+      --surface: rgba(17, 24, 39, 0.86);
+      --surface-2: rgba(23, 31, 48, 0.90);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --red: #6366f1;
+      --red-dark: #4f46e5;
+      --accent-soft: #a5b4fc;
+      --accent-sky: #38bdf8;
+      --border: rgba(99, 102, 241, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,8 +47,9 @@
     body {
       min-height: 100vh;
       background:
-        linear-gradient(180deg, rgba(9, 9, 11, 0.78) 0%, rgba(9, 9, 11, 0.93) 55%, rgba(9, 9, 11, 0.98) 100%),
-        radial-gradient(circle at 18% 12%, rgba(239, 68, 68, 0.22), transparent 42%),
+        linear-gradient(180deg, rgba(11, 15, 25, 0.82) 0%, rgba(11, 15, 25, 0.94) 55%, rgba(11, 15, 25, 0.99) 100%),
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.20), transparent 44%),
+        radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.12), transparent 40%),
         url("./bg.jpg") center / cover fixed no-repeat,
         var(--bg);
       color: var(--text);
@@ -64,8 +67,8 @@
       position: sticky;
       top: 0;
       backdrop-filter: blur(12px);
-      background: rgba(9, 9, 11, 0.84);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(11, 15, 25, 0.86);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       z-index: 20;
     }
 
@@ -85,7 +88,7 @@
       letter-spacing: 0.3px;
     }
 
-    .brand span { color: var(--red); }
+    .brand span { color: var(--accent-sky); }
 
     .nav-links {
       display: flex;
@@ -109,9 +112,9 @@
     }
 
     .lang-btn {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(99, 102, 241, 0.14);
       border: 1px solid var(--border);
-      color: #fca5a5;
+      color: var(--accent-soft);
       padding: 4px 10px;
       border-radius: 8px;
       font-size: 0.82rem;
@@ -141,7 +144,7 @@
       object-fit: cover;
       object-position: center 15%;
       border: 3px solid var(--red);
-      box-shadow: 0 0 28px rgba(239, 68, 68, 0.32);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.28);
       background: var(--surface-2);
     }
 
@@ -151,9 +154,9 @@
       display: inline-block;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(99, 102, 241, 0.14);
       border: 1px solid var(--border);
-      color: #fca5a5;
+      color: var(--accent-soft);
       font-size: 0.85rem;
       margin-bottom: 12px;
     }
@@ -176,7 +179,7 @@
       align-items: center;
       gap: 8px;
       font-size: 0.92rem;
-      color: #e4e4e7;
+      color: #e2e8f0;
       margin-bottom: 18px;
     }
 
@@ -184,8 +187,8 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
     }
 
     .quick-metrics {
@@ -194,8 +197,8 @@
       gap: 14px 18px;
       margin: 22px 0 18px;
       padding: 18px 20px;
-      background: rgba(20, 20, 24, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 14px;
       backdrop-filter: blur(8px);
     }
@@ -215,7 +218,7 @@
     .metric-num {
       font-size: 1.45rem;
       font-weight: 800;
-      color: #ffffff;
+      color: #f8fafc;
       line-height: 1;
     }
 
@@ -224,8 +227,8 @@
     .contrib-box {
       margin: 14px 0 22px;
       padding: 16px 18px;
-      background: rgba(16, 16, 20, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 14px;
     }
 
@@ -237,11 +240,11 @@
       gap: 10px;
       flex-wrap: wrap;
       font-size: 0.92rem;
-      color: #e4e4e7;
+      color: #e2e8f0;
     }
 
     .contrib-head a {
-      color: #fca5a5;
+      color: var(--accent-soft);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.86rem;
@@ -259,13 +262,13 @@
     .contrib-cell {
       aspect-ratio: 1;
       border-radius: 3px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(148, 163, 184, 0.10);
     }
 
-    .contrib-cell.l1 { background: rgba(239, 68, 68, 0.28); }
-    .contrib-cell.l2 { background: rgba(239, 68, 68, 0.55); }
-    .contrib-cell.l3 { background: rgba(239, 68, 68, 0.82); }
-    .contrib-cell.l4 { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.55); }
+    .contrib-cell.l1 { background: rgba(99, 102, 241, 0.28); }
+    .contrib-cell.l2 { background: rgba(99, 102, 241, 0.50); }
+    .contrib-cell.l3 { background: rgba(56, 189, 248, 0.65); }
+    .contrib-cell.l4 { background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.45); }
 
     .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
@@ -296,72 +299,72 @@
     .btn.primary:hover { background: var(--red-dark); }
 
     .btn.whatsapp {
-      background: rgba(37, 211, 102, 0.16);
-      border-color: rgba(37, 211, 102, 0.50);
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.42);
       color: #86efac;
     }
-    .btn.whatsapp:hover { background: #25d366; border-color: #25d366; color: #052e16; box-shadow: 0 0 18px rgba(37, 211, 102, 0.35); }
+    .btn.whatsapp:hover { background: #25d366; border-color: #25d366; color: #052e16; box-shadow: 0 0 18px rgba(37, 211, 102, 0.30); }
 
     .btn.telegram {
-      background: rgba(38, 165, 228, 0.16);
-      border-color: rgba(38, 165, 228, 0.52);
+      background: rgba(38, 165, 228, 0.14);
+      border-color: rgba(38, 165, 228, 0.45);
       color: #7dd3fc;
     }
-    .btn.telegram:hover { background: #26a5e4; border-color: #26a5e4; color: #082f49; box-shadow: 0 0 18px rgba(38, 165, 228, 0.35); }
+    .btn.telegram:hover { background: #26a5e4; border-color: #26a5e4; color: #082f49; box-shadow: 0 0 18px rgba(38, 165, 228, 0.30); }
 
     .btn.github {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.24);
-      color: #f4f4f5;
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.20);
+      color: #f1f5f9;
     }
-    .btn.github:hover { background: #ffffff; border-color: #ffffff; color: #09090b; box-shadow: 0 0 18px rgba(255, 255, 255, 0.25); }
+    .btn.github:hover { background: #f8fafc; border-color: #f8fafc; color: #0f172a; box-shadow: 0 0 18px rgba(248, 250, 252, 0.20); }
 
     .btn.linkedin {
-      background: rgba(10, 102, 194, 0.18);
-      border-color: rgba(10, 102, 194, 0.55);
+      background: rgba(10, 102, 194, 0.16);
+      border-color: rgba(10, 102, 194, 0.48);
       color: #93c5fd;
     }
-    .btn.linkedin:hover { background: #0a66c2; border-color: #0a66c2; color: #ffffff; box-shadow: 0 0 18px rgba(10, 102, 194, 0.35); }
+    .btn.linkedin:hover { background: #0a66c2; border-color: #0a66c2; color: #ffffff; box-shadow: 0 0 18px rgba(10, 102, 194, 0.30); }
 
     .btn.instagram {
-      background: linear-gradient(135deg, rgba(245, 133, 41, 0.18), rgba(221, 42, 123, 0.20), rgba(129, 52, 175, 0.20));
-      border-color: rgba(221, 42, 123, 0.55);
+      background: linear-gradient(135deg, rgba(245, 133, 41, 0.14), rgba(221, 42, 123, 0.16), rgba(129, 52, 175, 0.16));
+      border-color: rgba(221, 42, 123, 0.45);
       color: #f9a8d4;
     }
     .btn.instagram:hover {
       background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
       border-color: #dd2a7b;
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(221, 42, 123, 0.35);
+      box-shadow: 0 0 18px rgba(221, 42, 123, 0.30);
     }
 
     .btn.tiktok {
-      background: rgba(0, 242, 234, 0.10);
-      border-color: rgba(254, 44, 85, 0.52);
-      color: #f4f4f5;
+      background: rgba(0, 242, 234, 0.08);
+      border-color: rgba(56, 189, 248, 0.40);
+      color: #f1f5f9;
     }
     .btn.tiktok:hover {
-      background: #111116;
+      background: #0f172a;
       border-color: #00f2ea;
       color: #ffffff;
-      box-shadow: -3px 0 12px rgba(0, 242, 234, 0.45), 3px 0 12px rgba(254, 44, 85, 0.45);
+      box-shadow: -3px 0 12px rgba(0, 242, 234, 0.35), 3px 0 12px rgba(99, 102, 241, 0.35);
     }
 
     .btn.duolingo {
-      background: rgba(88, 204, 2, 0.16);
-      border-color: rgba(88, 204, 2, 0.50);
+      background: rgba(88, 204, 2, 0.14);
+      border-color: rgba(88, 204, 2, 0.42);
       color: #bef264;
     }
-    .btn.duolingo:hover { background: #58cc02; border-color: #58cc02; color: #1a2e05; box-shadow: 0 0 18px rgba(88, 204, 2, 0.35); }
+    .btn.duolingo:hover { background: #58cc02; border-color: #58cc02; color: #1a2e05; box-shadow: 0 0 18px rgba(88, 204, 2, 0.30); }
 
     .btn.email {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(99, 102, 241, 0.42);
+      color: var(--accent-soft);
     }
-    .btn.email:hover { background: #ef4444; border-color: #ef4444; color: #ffffff; }
+    .btn.email:hover { background: var(--red); border-color: var(--red); color: #ffffff; }
 
-    .btn.copy-btn { padding: 11px 14px; font-size: 0.88rem; color: #fca5a5; background: rgba(239, 68, 68, 0.12); }
+    .btn.copy-btn { padding: 11px 14px; font-size: 0.88rem; color: var(--accent-soft); background: rgba(99, 102, 241, 0.12); }
 
     section { padding: 34px 0; }
 
@@ -403,8 +406,8 @@
     .cert-counter {
       font-size: 0.88rem;
       font-weight: 700;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
+      color: var(--accent-soft);
+      background: rgba(99, 102, 241, 0.14);
       border: 1px solid var(--border);
       padding: 4px 12px;
       border-radius: 999px;
@@ -436,8 +439,8 @@
       grid-template-columns: minmax(220px, 310px) 1fr;
       gap: 20px;
       align-items: center;
-      background: rgba(14, 14, 18, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.10);
       border-radius: 14px;
       padding: 18px;
     }
@@ -448,7 +451,7 @@
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: radial-gradient(circle at 20% 20%, rgba(239, 68, 68, 0.25), transparent 60%), #121216;
+      background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.22), transparent 60%), #0f172a;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -458,13 +461,13 @@
     .cert-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cert-doc-placeholder { text-align: center; padding: 16px; }
     .cert-doc-icon { font-size: 2.2rem; display: block; margin-bottom: 6px; }
-    .cert-doc-label { font-size: 0.85rem; color: #fca5a5; font-weight: 700; }
+    .cert-doc-label { font-size: 0.85rem; color: var(--accent-soft); font-weight: 700; }
 
     .cert-zoom-tag {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      background: rgba(9, 9, 11, 0.88);
+      background: rgba(11, 15, 25, 0.88);
       border: 1px solid var(--border);
       color: #fff;
       font-size: 0.78rem;
@@ -474,18 +477,18 @@
     }
 
     .cert-meta h3 { font-size: 1.25rem; margin-bottom: 6px; }
-    .cert-issuer { color: #fca5a5; font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+    .cert-issuer { color: var(--accent-soft); font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
     .cert-meta p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
     .cert-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .cert-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-    .cert-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.22); cursor: pointer; transition: all 0.2s ease; }
+    .cert-dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: rgba(148, 163, 184, 0.28); cursor: pointer; transition: all 0.2s ease; }
     .cert-dot.active { width: 28px; background: var(--red); }
 
     .cert-modal {
       position: fixed;
       inset: 0;
-      background: rgba(5, 5, 8, 0.92);
+      background: rgba(6, 10, 18, 0.92);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -499,7 +502,7 @@
     .cert-modal-card {
       width: min(880px, 100%);
       max-height: 90vh;
-      background: #141418;
+      background: #111827;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
@@ -509,23 +512,23 @@
     }
 
     .cert-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .cert-modal-close { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--border); color: #fff; border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
-    .cert-modal-body { flex: 1; min-height: 360px; border-radius: 12px; overflow: hidden; background: #0b0b0e; display: flex; align-items: center; justify-content: center; }
+    .cert-modal-close { background: rgba(99, 102, 241, 0.18); border: 1px solid var(--border); color: #fff; border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+    .cert-modal-body { flex: 1; min-height: 360px; border-radius: 12px; overflow: hidden; background: #0b0f19; display: flex; align-items: center; justify-content: center; }
     .cert-modal-body img { max-width: 100%; max-height: 70vh; object-fit: contain; }
     .cert-modal-body iframe { width: 100%; height: 68vh; border: none; }
 
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-    .filter-btn { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
+    .filter-btn { background: var(--surface); border: 1px solid rgba(148, 163, 184, 0.16); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
     .filter-btn:hover { border-color: var(--red); color: var(--text); }
     .filter-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
 
     /* Kitab / səhifə kimi yan-yana vərəqlənən layihə bölməsi */
     .book-shell {
-      background: linear-gradient(90deg, rgba(16, 16, 20, 0.94) 0%, rgba(24, 22, 26, 0.92) 50%, rgba(16, 16, 20, 0.94) 100%);
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.94) 0%, rgba(23, 31, 48, 0.92) 50%, rgba(15, 23, 42, 0.94) 100%);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
     }
 
     .book-top-bar {
@@ -540,8 +543,8 @@
     .book-page-indicator {
       font-size: 0.88rem;
       font-weight: 700;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
+      color: var(--accent-soft);
+      background: rgba(99, 102, 241, 0.14);
       border: 1px solid var(--border);
       padding: 4px 12px;
       border-radius: 999px;
@@ -581,11 +584,11 @@
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .card:hover { transform: translateY(-3px); border-color: var(--red); }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent-sky); }
     .card h3 { font-size: 1.08rem; }
     .card p { color: var(--muted); font-size: 0.94rem; flex: 1; }
-    .stack { font-size: 0.82rem; color: #fca5a5; }
-    .card a { color: #f87171; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .stack { font-size: 0.82rem; color: var(--accent-soft); }
+    .card a { color: var(--accent-sky); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
     .card a:hover { text-decoration: underline; }
 
     .github-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
@@ -595,7 +598,7 @@
 
     .info-box, .lang-card {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 14px;
       padding: 18px;
       backdrop-filter: blur(8px);
@@ -607,8 +610,8 @@
       display: inline-block;
       width: fit-content;
       font-size: 0.78rem;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
+      color: var(--accent-soft);
+      background: rgba(99, 102, 241, 0.14);
       border: 1px solid var(--border);
       padding: 2px 9px;
       border-radius: 999px;
@@ -619,18 +622,18 @@
     .info-box h3, .lang-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .info-box p, .lang-card p { color: var(--muted); font-size: 0.93rem; flex: 1; }
     .lang-footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .lang-link { color: #f87171; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .lang-link { color: var(--accent-sky); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
     .lang-link:hover { text-decoration: underline; }
 
     .skills-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .skill-group { background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 16px; backdrop-filter: blur(8px); }
-    .skill-group strong { display: block; color: #fca5a5; margin-bottom: 6px; }
+    .skill-group { background: var(--surface-2); border: 1px solid rgba(148, 163, 184, 0.12); border-radius: 12px; padding: 16px; backdrop-filter: blur(8px); }
+    .skill-group strong { display: block; color: var(--accent-soft); margin-bottom: 6px; }
     .skill-group span { color: var(--muted); font-size: 0.92rem; }
-    .lang-bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 8px; }
-    .lang-bar-fill { height: 100%; background: var(--red); }
+    .lang-bar-track { height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); overflow: hidden; margin-top: 8px; }
+    .lang-bar-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--accent-sky)); }
 
     .contact-card {
-      background: linear-gradient(135deg, rgba(28, 22, 24, 0.92), rgba(20, 20, 24, 0.92));
+      background: linear-gradient(135deg, rgba(23, 31, 48, 0.92), rgba(17, 24, 39, 0.92));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 26px;
@@ -641,7 +644,7 @@
     }
 
     .contact-card p { color: var(--muted); max-width: 680px; }
-    .contact-topics-title { font-size: 0.95rem; font-weight: 700; color: #fca5a5; margin-bottom: 8px; }
+    .contact-topics-title { font-size: 0.95rem; font-weight: 700; color: var(--accent-soft); margin-bottom: 8px; }
     .topic-chips { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .topic-chip {
@@ -650,7 +653,7 @@
       gap: 6px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(99, 102, 241, 0.12);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
@@ -659,14 +662,14 @@
       transition: all 0.18s ease;
     }
 
-    .topic-chip:hover { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.6); color: #bbf7d0; transform: translateY(-2px); }
+    .topic-chip:hover { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; transform: translateY(-2px); }
 
     .contact-form { display: grid; gap: 12px; max-width: 620px; }
     .contact-form input, .contact-form textarea {
-      width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(9, 9, 11, 0.72); color: var(--text); font-family: inherit; font-size: 0.94rem; outline: none; transition: border-color 0.18s ease;
+      width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(11, 15, 25, 0.78); color: var(--text); font-family: inherit; font-size: 0.94rem; outline: none; transition: border-color 0.18s ease;
     }
-    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--red); }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent-sky); }
     .contact-form textarea { min-height: 110px; resize: vertical; }
 
     .social-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; align-items: center; }
@@ -679,7 +682,7 @@
       left: 50%;
       bottom: 84px;
       transform: translateX(-50%) translateY(16px);
-      background: rgba(20, 20, 24, 0.96);
+      background: rgba(17, 24, 39, 0.96);
       border: 1px solid var(--red);
       color: #fff;
       padding: 10px 18px;
@@ -706,7 +709,7 @@
       height: 44px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: rgba(20, 20, 24, 0.92);
+      background: rgba(17, 24, 39, 0.92);
       color: var(--text);
       font-size: 1.2rem;
       cursor: pointer;
@@ -720,7 +723,7 @@
     #backToTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
     #backToTop:hover { background: var(--red); border-color: var(--red); }
 
-    footer { margin-top: 40px; padding: 24px 0 44px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 40px; padding: 24px 0 44px; border-top: 1px solid rgba(148, 163, 184, 0.12); color: var(--muted); font-size: 0.9rem; }
     .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
     @media (max-width: 720px) {
@@ -735,9 +738,9 @@
         left: 10px;
         right: 10px;
         bottom: 10px;
-        background: rgba(14, 14, 18, 0.94);
+        background: rgba(15, 23, 42, 0.94);
         backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.16);
         border-radius: 16px;
         padding: 8px 6px;
         justify-content: space-around;
@@ -745,7 +748,7 @@
         z-index: 45;
       }
       .bottom-dock a { color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 600; padding: 6px 8px; border-radius: 10px; }
-      .bottom-dock a.active, .bottom-dock a:hover { color: #fff; background: rgba(239, 68, 68, 0.16); }
+      .bottom-dock a.active, .bottom-dock a:hover { color: #fff; background: rgba(99, 102, 241, 0.18); }
       #backToTop { bottom: 78px; right: 14px; }
     }
   </style>
@@ -1034,12 +1037,12 @@
       <h2 data-az="Canlı GitHub Statistikası" data-en="Live GitHub Stats" data-ru="Статистика GitHub">Canlı GitHub Statistikası</h2>
       <div class="github-stats">
         <img
-          src="https://github-readme-stats.vercel.app/api?username=nihatumudlu1-dot&show_icons=true&theme=radical&hide_border=true&bg_color=141418&title_color=ef4444&icon_color=f87171&text_color=f4f4f5"
+          src="https://github-readme-stats.vercel.app/api?username=nihatumudlu1-dot&show_icons=true&theme=tokyonight&hide_border=true&bg_color=111827&title_color=a5b4fc&icon_color=38bdf8&text_color=f1f5f9"
           alt="GitHub Statistics"
           loading="lazy"
         />
         <img
-          src="https://github-readme-stats.vercel.app/api/top-langs/?username=nihatumudlu1-dot&layout=compact&theme=radical&hide_border=true&bg_color=141418&title_color=ef4444&text_color=f4f4f5"
+          src="https://github-readme-stats.vercel.app/api/top-langs/?username=nihatumudlu1-dot&layout=compact&theme=tokyonight&hide_border=true&bg_color=111827&title_color=a5b4fc&text_color=f1f5f9"
           alt="Most Used Languages"
           loading="lazy"
         />
@@ -1139,7 +1142,7 @@
 
           <div class="social-group">
             <a class="btn instagram" href="https://www.instagram.com/n1ko.y/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.72 3.72 0 0 1-.9 1.38 3.72 3.72 0 0 1-1.38.9c-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0-2.16C8.74 0 8.33.01 7.05.07 5.77.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.77.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.39 2.12.66.67 1.33 1.08 2.12 1.39.76.3 1.63.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.39 5.88 5.88 0 0 0 1.39-2.12c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.39-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.72 3.72 0 0 1-.9 1.38 3.72 3.72 0 0 1-1.38.9c-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-.9-1.38 3.72 3.72 0 0 1-1.38-.9c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0-2.16C8.74 0 8.33.01 7.05.07 5.77.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.77.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.39 2.12.66.67 1.33 1.08 2.12 1.39.76.3 1.63.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.39 5.88 5.88 0 0 0 1.39-2.12c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.39-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg>
               <span>Instagram</span>
             </a>
             <button class="btn copy-btn" type="button" data-copy="https://www.instagram.com/n1ko.y/" aria-label="Copy Instagram link">📋</button>
